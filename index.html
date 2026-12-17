@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Dropfall: Extraction – mobilní sci-fi akce na jeden palec. GameJam NOXGAMES 2026.">
 <title>Dropfall: Extraction</title>
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="site.css?v=embers1">
 <style>
 /* additions to site.css: pitch trailer + why sections, same visual language */
 header{top:env(safe-area-inset-top,0px)}
@@ -65,8 +65,12 @@ h2 span{color:#4fc3ff}
 <div class="loop"><div><strong>01</strong><h3>Výsadek</h3><p>Na palubě vyber cíl, vybavení a parťáka. V terénu pilot střílí automaticky. Ty vybíráš cestu a načasuješ úhyb.</p></div><div><strong>02</strong><h3>Vylepšení</h3><p>Posbírej zkušenosti a vyber jednu ze tří karet. Posílíš současnou výbavu, nebo zkusíš novou kombinaci?</p></div><div><strong>03</strong><h3>Návrat</h3><p>Splň úkol výsadku. Na Kerberu pak zavolej odvoz a vydrž do přistání. Na lodi utratíš získané kredity.</p></div></div>
 </section>
 <section id="vybava" class="band"><div class="wrap block"><div class="eyebrow"><i></i> Výbava</div><h2>Pilot nebo Titan<span>?</span></h2>
-<div class="loadout"><div><div id="tabs" class="tabs"></div><div id="kit" aria-live="polite"></div></div>
-<div class="screens"><img src="media/Kerberos.png" id="screen" alt="Příprava pilota v hangáru" loading="lazy"></div></div>
+<div class="units" role="group" aria-label="Vyber výzbroj">
+<button type="button" aria-controls="kit" aria-pressed="true"><img src="media/pilot.webp" alt="" loading="lazy"><span><small>01 / Pěchota</small><b>Pilot</b><em>Rychlost a přesnost</em></span></button>
+<button type="button" aria-controls="kit" aria-pressed="false"><img src="media/titan.png" alt="" loading="lazy"><span><small>02 / Mech</small><b>Titan</b><em>Pancíř a palebná síla</em></span></button>
+</div>
+<div id="kit" aria-live="polite"></div>
+<details class="support"><summary>Podpora z oběžné dráhy</summary><div id="supportKit"></div></details>
 </div></section>
 <section id="posadka" class="wrap block"><div class="eyebrow"><i></i> Posádka</div><h2>Kdo ti kryje záda<span>?</span></h2>
 <p class="lead">V sólové misi si vybereš jednoho parťáka. Každý pomůže v jiné situaci. V kooperaci hraješ s kamarádem.</p><div id="crew"></div>
@@ -102,7 +106,7 @@ h2 span{color:#4fc3ff}
 <footer><div class="wrap"><a class="brand" href="#start"><img class="emb" src="emblem.webp" alt="">DROP<span>FALL</span></a><span>GameJam NOXGAMES 2026 · Vytvořeno v NoxEngine</span><a href="#start">Zpět nahoru ↑</a></div></footer>
 <dialog id="player"><div class="playerTop"><h3 id="filmTitle"></h3><button aria-label="Zavřít" id="close">×</button></div><video controls playsinline loop></video><p id="brief"></p><div id="chapters" class="tabs"></div></dialog>
 </div>
-<script src="app.js"></script>
+<script src="app.js?v=embers1"></script>
 
 </body>
 </html>

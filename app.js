@@ -33,14 +33,21 @@ const kit=[
  [['Minigun','Na Pelagu začínáš s minigunem. Další systémy instaluješ během ponoru.'],['Plamenomet','Uvolní cestu, když se roj dostane až k trupu. Hlídej zásobu paliva.'],['Raketové moduly','Salva zasáhne skupinu nepřátel. Mezi salvami potřebuje čas na přebití.'],['Pancéřování','Vylepšení trupu ti pomůže přežít zásah, kterému už nestihneš uhnout.']],
  [['Letecká podpora','Označ místo pro bombu, nálet, napalm nebo orbitální úder.'],['Obrana pozice','Přivolej automatickou věž nebo palebnou podporu ze vzduchu.'],['Zásobování','Vyžádej si zásoby před dalším střetem. Každá schopnost má vlastní dobu obnovy.'],['Titan Drop','Na Kerberu si můžeš do výsadku vzít možnost přivolat vlastního Titana.']]
 ]
-const kitTab=tabs('#tabs',['Pilot','Titan','Podpora'],showKit)
-function showKit(i){
- kitTab(i)
- $('#kit').innerHTML=kit[i].map(([n,t,img],j)=>'<article>'+(img?'<img src="media/gun_'+img+'.webp" alt="">':'<strong>0'+(j+1)+'</strong>')+'<div><h3>'+n+'</h3><p>'+t+'</p></div></article>').join('')
- $('#screen').src='media/'+['Kerberos','Abyss','Boreas'][i]+'.png'
- $('#screen').alt=['Výběr pilotovy výzbroje','Titan pro ponor na Pelagu','Výsadek s parťákem na Boreas'][i]
+const unitButtons=all('.units button')
+function renderKit(i){
+ const icons=[[],['sh_mg.webp','sh_fl.webp','sh_rk.webp','ti_plate.png'],['st_jet.webp','st_gun.webp','st_sup.webp','titan.png']]
+ return kit[i].map(([name,text,img],j)=>{
+  const file=img?'gun_'+img+'.webp':icons[i][j]
+  return `<article><img loading="lazy" src="media/${file}" alt=""><div><h3>${name}</h3><p>${text}</p></div></article>`
+ }).join('')
 }
+function showKit(i){
+ unitButtons.forEach((button,j)=>button.setAttribute('aria-pressed',j===i))
+ $('#kit').innerHTML=renderKit(i)
+}
+unitButtons.forEach((button,i)=>button.onclick=()=>showKit(i))
 showKit(0)
+$('#supportKit').innerHTML=renderKit(2)
 $('#crew').innerHTML=[
  ['dps','BOB-7','Útok','Přidá vlastní palbu i orbitální údery.'],
  ['tank','Julian Reyes','Obrana','Světlicí odláká nejbližší roj na sebe.'],
@@ -70,3 +77,30 @@ function sync(){let current=links.filter(a=>$(a.hash).getBoundingClientRect().to
  if(innerHeight+scrollY>=document.documentElement.scrollHeight-3)current=links.at(-1)
  links.forEach(a=>a.classList.toggle('active',a===current))}
 addEventListener('scroll',sync,{passive:true});sync()
+
+// The particles live behind the copy. Pause the entire scene outside the viewport.
+function heroMotion(){
+ const hero=$('.hero'), reduced=matchMedia('(prefers-reduced-motion: reduce)')
+ const layer=document.createElement('div')
+ layer.className='embers'
+ layer.setAttribute('aria-hidden','true')
+ hero.prepend(layer)
+ let visible=false
+ function update(){
+  const moving=visible && !document.hidden && !reduced.matches
+  hero.classList.toggle('moving',moving)
+  if(!moving || layer.childElementCount) return
+  const rand=(a,b)=>a+Math.random()*(b-a)
+  for(let i=0;i<76;i++){
+   const p=document.createElement('i'), ash=i%4===0, near=i%7===0
+   const x=rand(0,100), duration=ash?rand(6,11):rand(2.4,6.8)
+   p.className=ash?'ash':'spark'
+   p.style.cssText=`left:${x}%;--rise:${rand(35,108)}%;--wind:${rand(-30,132)}px;--curl:${rand(-36,36)}px;--light:${(x < 46 ? .48 : 1)*rand(.55,1)};--size:${near?rand(2.6,4):rand(1,2.3)}px;animation-duration:${duration}s;animation-delay:${-duration*Math.random()}s`
+   layer.append(p)
+  }
+ }
+ new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;update()}).observe(hero)
+ document.addEventListener('visibilitychange',update)
+ reduced.addEventListener('change',update)
+}
+heroMotion()
