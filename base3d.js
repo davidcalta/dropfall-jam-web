@@ -14,7 +14,7 @@ const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disco
 function start(){
  let ok=true;try{const c=document.createElement('canvas');ok=!!(c.getContext('webgl2')||c.getContext('webgl'))}catch(e){ok=false}
  if(!ok)return;
- shot.prepend(box);
+ shot.prepend(box);shot.classList.add('has3d');
  const R=new THREE.WebGLRenderer({antialias:true,alpha:true,logarithmicDepthBuffer:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputColorSpace=THREE.SRGBColorSpace;box.prepend(R.domElement);
  const S=new THREE.Scene();S.add(new THREE.AmbientLight(0xffffff,1.6));const sun=new THREE.DirectionalLight(0xffffff,2.2);sun.position.set(20,40,10);S.add(sun);
  const C=new THREE.PerspectiveCamera(38,1,1,2000);C.position.set(330,300,230);
@@ -24,7 +24,8 @@ function start(){
  const draco=new DRACOLoader();draco.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/libs/draco/gltf/');
  const L=new GLTFLoader();L.setDRACOLoader(draco);
  let left=PARTS.length+2,globe=null;
- const done=()=>{if(--left===0){box.classList.add('ready');if(!/nofly/.test(location.search))fly={t0:performance.now()+900,dur:3200,a:O.target.clone(),b:new THREE.Vector3(0,0,4),pa:C.position.clone(),pb:new THREE.Vector3(34,58,66)}}};
+ let fails=0;
+ const done=e=>{if(e&&e.type==='error'||e instanceof Error)fails++;if(--left===0){if(fails>3){shot.classList.remove('has3d');box.remove();return}box.classList.add('ready');if(!/nofly/.test(location.search))fly={t0:performance.now()+900,dur:3200,a:O.target.clone(),b:new THREE.Vector3(0,0,4),pa:C.position.clone(),pb:new THREE.Vector3(34,58,66)}}};
  const fix=m=>m.traverse(o=>{if(o.isMesh)[].concat(o.material).forEach(mt=>{mt.side=THREE.FrontSide})});
  PARTS.forEach(p=>L.load('media/base3d/base_'+p+'.glb',g=>{const m=g.scene;if(p==='globe'){m.position.set(0,5,-3.5);m.scale.setScalar(3.28);globe=m}if(p==='holo'){m.position.set(0,5,-3.5);m.rotation.set(8*Math.PI/180,0,-18*Math.PI/180);m.scale.setScalar(2.62)}if(p==='walk')m.position.set(0,.08,4);if(p==='floor'){m.position.y=.04;m.traverse(o=>{if(o.isMesh)[].concat(o.material).forEach(mt=>mt.color&&mt.color.setScalar(2.4))})}const dk=DECKS.find(d=>d[0]===p);if(dk)m.position.set(dk[1],0,dk[2]);if(p!=='floor')fix(m);S.add(m);done()},undefined,done));
  [[-15.5,26.5,0],[15.5,26.5,Math.PI]].forEach(([x,z,r])=>L.load('media/base3d/dropship.glb',g=>{const m=g.scene;m.position.set(x,.2,z);m.rotation.y=Math.PI+r;m.scale.setScalar(.85);fix(m);S.add(m);done()},undefined,done));
