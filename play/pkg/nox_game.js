@@ -3537,7 +3537,7 @@ async function __wbg_init_once(module_or_path) {
     }
 
     if (module_or_path === undefined) {
-        module_or_path = new URL('nox_game_bg.wasm?v=4dfa34760bd626a3', import.meta.url);
+        module_or_path = new URL('nox_game_bg.wasm?v=cf81a5c901aa0f31', import.meta.url);
     }
     const imports = __wbg_get_imports();
 
