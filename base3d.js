@@ -15,7 +15,7 @@ function start(){
  let ok=true;try{const c=document.createElement('canvas');ok=!!(c.getContext('webgl2')||c.getContext('webgl'))}catch(e){ok=false}
  if(!ok)return;
  shot.prepend(box);
- const R=new THREE.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputColorSpace=THREE.SRGBColorSpace;box.prepend(R.domElement);
+ const R=new THREE.WebGLRenderer({antialias:true,alpha:true,logarithmicDepthBuffer:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputColorSpace=THREE.SRGBColorSpace;box.prepend(R.domElement);
  const S=new THREE.Scene();S.add(new THREE.AmbientLight(0xffffff,1.6));const sun=new THREE.DirectionalLight(0xffffff,2.2);sun.position.set(20,40,10);S.add(sun);
  const C=new THREE.PerspectiveCamera(38,1,1,2000);C.position.set(330,300,230);
  const O=new OrbitControls(C,R.domElement);O.target.set(0,0,-90);O.enableDamping=true;O.minDistance=22;O.maxDistance=650;O.maxPolarAngle=1.25;O.autoRotate=true;O.autoRotateSpeed=.6;O.enablePan=false;
@@ -26,7 +26,7 @@ function start(){
  let left=PARTS.length+2,globe=null;
  const done=()=>{if(--left===0){box.classList.add('ready');if(!/nofly/.test(location.search))fly={t0:performance.now()+900,dur:3200,a:O.target.clone(),b:new THREE.Vector3(0,0,4),pa:C.position.clone(),pb:new THREE.Vector3(34,58,66)}}};
  const fix=m=>m.traverse(o=>{if(o.isMesh)[].concat(o.material).forEach(mt=>{mt.side=THREE.FrontSide})});
- PARTS.forEach(p=>L.load('media/base3d/base_'+p+'.glb',g=>{const m=g.scene;if(p==='globe'){m.position.set(0,5,-3.5);m.scale.setScalar(3.28);globe=m}if(p==='holo'){m.position.set(0,5,-3.5);m.rotation.set(8*Math.PI/180,0,-18*Math.PI/180);m.scale.setScalar(2.62)}if(p==='walk')m.position.set(0,.02,4);if(p!=='floor')fix(m);S.add(m);done()},undefined,done));
+ PARTS.forEach(p=>L.load('media/base3d/base_'+p+'.glb',g=>{const m=g.scene;if(p==='globe'){m.position.set(0,5,-3.5);m.scale.setScalar(3.28);globe=m}if(p==='holo'){m.position.set(0,5,-3.5);m.rotation.set(8*Math.PI/180,0,-18*Math.PI/180);m.scale.setScalar(2.62)}if(p==='walk')m.position.set(0,.08,4);if(p==='floor')m.position.y=.04;if(p!=='floor')fix(m);S.add(m);done()},undefined,done));
  [[-15.5,26.5,0],[15.5,26.5,Math.PI]].forEach(([x,z,r])=>L.load('media/base3d/dropship.glb',g=>{const m=g.scene;m.position.set(x,.2,z);m.rotation.y=Math.PI+r;m.scale.setScalar(.85);fix(m);S.add(m);done()},undefined,done));
  const pins=DECKS.map(([k,x,z,i,lab])=>{const b=document.createElement('button');b.type='button';b.className='b3-pin';b.innerHTML='<i></i><span>'+lab+'</span>';b.onclick=()=>pick(i,[x,z]);box.append(b);return {b,v:new THREE.Vector3(x,4,z),i}});
  let fly=null;
