@@ -162,11 +162,11 @@ if (!new URLSearchParams(location.search).has('desktop') &&
 <script type="module">
   // The bridge and the game's web modules are in place before the engine starts.
   import "./nox/modules.js";
-  import init, { start } from "./pkg/nox_game.js?v=8e62d21130fbdbdc";
+  import init, { start } from "./pkg/nox_game.js?v=842d3c7d9a48c27c";
   // The game's content parts (nox build web lists them), fetched while the module compiles.
-  const PACK = [["pkg/game-11064571b318bd60-0.noxpack", 4000000], ["pkg/game-11064571b318bd60-1.noxpack", 4000000], ["pkg/game-11064571b318bd60-2.noxpack", 4000000], ["pkg/game-11064571b318bd60-3.noxpack", 4000000], ["pkg/game-11064571b318bd60-4.noxpack", 4000000], ["pkg/game-11064571b318bd60-5.noxpack", 4000000], ["pkg/game-11064571b318bd60-6.noxpack", 4000000], ["pkg/game-11064571b318bd60-7.noxpack", 4000000], ["pkg/game-11064571b318bd60-8.noxpack", 4000000], ["pkg/game-11064571b318bd60-9.noxpack", 4000000], ["pkg/game-11064571b318bd60-10.noxpack", 4000000], ["pkg/game-11064571b318bd60-11.noxpack", 4000000], ["pkg/game-11064571b318bd60-12.noxpack", 4000000], ["pkg/game-11064571b318bd60-13.noxpack", 4000000], ["pkg/game-11064571b318bd60-14.noxpack", 4000000], ["pkg/game-11064571b318bd60-15.noxpack", 4000000], ["pkg/game-11064571b318bd60-16.noxpack", 4000000], ["pkg/game-11064571b318bd60-17.noxpack", 4000000], ["pkg/game-11064571b318bd60-18.noxpack", 4000000], ["pkg/game-11064571b318bd60-19.noxpack", 4000000], ["pkg/game-11064571b318bd60-20.noxpack", 4000000], ["pkg/game-11064571b318bd60-21.noxpack", 4000000], ["pkg/game-11064571b318bd60-22.noxpack", 4000000], ["pkg/game-11064571b318bd60-23.noxpack", 4000000], ["pkg/game-11064571b318bd60-24.noxpack", 4000000], ["pkg/game-11064571b318bd60-25.noxpack", 4000000], ["pkg/game-11064571b318bd60-26.noxpack", 4000000], ["pkg/game-11064571b318bd60-27.noxpack", 4000000], ["pkg/game-11064571b318bd60-28.noxpack", 4000000], ["pkg/game-11064571b318bd60-29.noxpack", 4000000], ["pkg/game-11064571b318bd60-30.noxpack", 3810416]];
+  const PACK = [["pkg/game-8e6fd579c1eacb83-0.noxpack", 4000000], ["pkg/game-8e6fd579c1eacb83-1.noxpack", 4000000], ["pkg/game-8e6fd579c1eacb83-2.noxpack", 4000000], ["pkg/game-8e6fd579c1eacb83-3.noxpack", 4000000], ["pkg/game-8e6fd579c1eacb83-4.noxpack", 4000000], ["pkg/game-8e6fd579c1eacb83-5.noxpack", 4000000], ["pkg/game-8e6fd579c1eacb83-6.noxpack", 4000000], ["pkg/game-8e6fd579c1eacb83-7.noxpack", 4000000], ["pkg/game-8e6fd579c1eacb83-8.noxpack", 4000000], ["pkg/game-8e6fd579c1eacb83-9.noxpack", 4000000], ["pkg/game-8e6fd579c1eacb83-10.noxpack", 4000000], ["pkg/game-8e6fd579c1eacb83-11.noxpack", 4000000], ["pkg/game-8e6fd579c1eacb83-12.noxpack", 4000000], ["pkg/game-8e6fd579c1eacb83-13.noxpack", 4000000], ["pkg/game-8e6fd579c1eacb83-14.noxpack", 4000000], ["pkg/game-8e6fd579c1eacb83-15.noxpack", 4000000], ["pkg/game-8e6fd579c1eacb83-16.noxpack", 4000000], ["pkg/game-8e6fd579c1eacb83-17.noxpack", 4000000], ["pkg/game-8e6fd579c1eacb83-18.noxpack", 4000000], ["pkg/game-8e6fd579c1eacb83-19.noxpack", 4000000], ["pkg/game-8e6fd579c1eacb83-20.noxpack", 4000000], ["pkg/game-8e6fd579c1eacb83-21.noxpack", 4000000], ["pkg/game-8e6fd579c1eacb83-22.noxpack", 4000000], ["pkg/game-8e6fd579c1eacb83-23.noxpack", 4000000], ["pkg/game-8e6fd579c1eacb83-24.noxpack", 4000000], ["pkg/game-8e6fd579c1eacb83-25.noxpack", 4000000], ["pkg/game-8e6fd579c1eacb83-26.noxpack", 4000000], ["pkg/game-8e6fd579c1eacb83-27.noxpack", 4000000], ["pkg/game-8e6fd579c1eacb83-28.noxpack", 4000000], ["pkg/game-8e6fd579c1eacb83-29.noxpack", 4000000], ["pkg/game-8e6fd579c1eacb83-30.noxpack", 3824013]];
   const hide = () => { const l = document.getElementById("loading"); l.style.opacity = 0; setTimeout(() => l.remove(), 450); };
-
+  
   const msg = document.getElementById("msg");
   const bar = document.querySelector("#bar i");
   bar.style.cssText = "animation:none;width:0%;transition:width .18s";
@@ -202,7 +202,7 @@ if (!new URLSearchParams(location.search).has('desktop') &&
   try {
     progress(2, "Starting engine…");
     const [engine] = await Promise.all([init(),window.noxGpu]);
-    const size = 123810416;
+    const size = 123824013;
     const ptr = engine.__wbindgen_malloc(size,1) >>> 0;
     const pack = new Uint8Array(engine.memory.buffer,ptr,size);
     const copies = [];

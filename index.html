@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Dropfall: Extraction – mobilní sci-fi akce na jeden palec. GameJam NOXGAMES 2026.">
+<meta name="description" content="Dropfall: Extraction – mobilní sci-fi akce. GameJam NOXGAMES 2026.">
 <title>Dropfall: Extraction</title>
 <link rel="stylesheet" href="site.css?v=game4">
 <style>
@@ -26,9 +26,6 @@ h1 .gamelogo{width:100%;height:auto;filter:drop-shadow(0 14px 30px #000a)}
 h2 span{color:#4fc3ff}
 .btn.ghost{border-color:#4fc3ff99}
 .y27{grid-template-columns:repeat(2,minmax(0,1fr))}
-.heroclip{margin:22px 0 0;max-width:460px}
-.heroclip video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#000;border:1px solid #4fc3ff66;box-shadow:0 18px 50px #000a}
-.heroclip figcaption{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#9fb3c8;margin-top:8px}
 .controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:20px}
 .controls article{background:linear-gradient(#152230,#0c131d);border:1px solid #ffffff15;padding:20px}
 .controls svg{width:44px;height:44px;color:#4fc3ff;margin-bottom:12px}
@@ -56,16 +53,15 @@ h2 span{color:#4fc3ff}
 <section class="hero"><div class="art"></div><div class="wrap intro">
 <div class="eyebrow"><i></i> Mobilní sci-fi akce</div>
 <h1><img class="gamelogo" src="logo.webp" alt="DROPFALL: Extraction" width="1200" height="565"></h1>
-<p>Za zády máš roj. Před sebou poslední odvoz. Přivolej Titana, znič hnízdo a dostaň svůj tým zpátky na loď.</p>
+<p>Přivolej Titana, znič hnízdo a dostaň tým zpátky na loď.</p>
 <div class="actions"><a class="btn" href="play/?desktop=1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4M7 21h10"/></svg>Hrát na PC</a><a class="btn mobile-play" href="mobile/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 18h4"/></svg>Hrát na mobilu</a><a class="btn ghost" href="#trailer"><svg><use href="#play"/></svg>Pitch trailer</a></div>
-<figure class="heroclip"><video id="heroclip" src="media/call_titan_drop.mp4?v=game1" poster="media/call_titan_drop.webp" autoplay muted loop playsinline preload="metadata" aria-label="Záběr ze hry: Titan dopadá na Kerberu"></video><figcaption>Přímo ze hry · Titan Drop na Kerberu</figcaption></figure>
 </div></section>
 
 <section class="wrap block first" id="trailer">
 <div class="pitch">
 <video controls playsinline preload="metadata" poster="shot_3.webp" src="media/trailer.mp4?v=orig"></video>
 <div><div class="eyebrow"><i></i> Pitch trailer</div><h2>Federace potřebuje tebe<span>.</span></h2>
-<p class="lead">Dvouminutové vysílání Federace TV: jak se hraje, Titan, výbava, parťáci a pár výbuchů navíc. Ostatní záběry na stránce jsou přímo ze hry.</p></div>
+<p class="lead">Dvě minuty vysílání Federace TV. Ostatní záběry jsou přímo ze hry.</p></div>
 </div>
 </section>
 
@@ -73,17 +69,16 @@ h2 span{color:#4fc3ff}
 <div class="eyebrow"><i></i> Kampaň</div>
 <h2>Tři planety<span>.</span> Tři mise<span>.</span></h2>
 <div id="worlds"></div>
-<div class="loop"><div><strong>01</strong><h3>Výsadek</h3><p>Na palubě vyber cíl, vybavení a parťáka. V terénu pilot střílí automaticky. Ty vybíráš cestu a načasuješ úhyb.</p></div><div><strong>02</strong><h3>Vylepšení</h3><p>Posbírej zkušenosti a vyber jednu ze tří karet. Posílíš současnou výbavu, nebo zkusíš novou kombinaci?</p></div><div><strong>03</strong><h3>Návrat</h3><p>Splň úkol výsadku. Na Kerberu pak zavolej odvoz a vydrž do přistání. Na lodi utratíš získané kredity.</p></div></div>
+<div class="loop"><div><strong>01</strong><h3>Výsadek</h3><p>Vyber cíl, výbavu a parťáka. Pilot střílí sám, ty vedeš cestu a uhýbáš.</p></div><div><strong>02</strong><h3>Vylepšení</h3><p>Sbírej zkušenosti a vyber jednu ze tří karet.</p></div><div><strong>03</strong><h3>Návrat</h3><p>Splň úkol, zavolej odvoz a vydrž do přistání.</p></div></div>
 </section>
 <section class="wrap block" id="ovladani">
-<div class="eyebrow"><i></i> Ovládání na mobilu</div>
-<h2>Stačí jeden palec<span>.</span></h2>
-<p class="lead">Pilot střílí sám. Ty řídíš, kudy půjde a kdy uhne.</p>
+<div class="eyebrow"><i></i> Ovládání</div>
+<h2>Jak se hraje<span>.</span></h2>
 <div class="controls">
-<article><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="24" cy="24" r="16" opacity=".45"/><circle cx="31" cy="19" r="6" fill="currentColor"/></svg><h3>Táhni</h3><p>Polož palec kamkoli na obrazovku. Kam táhneš, tam pilot běží.</p></article>
-<article><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="24" cy="24" r="4" fill="currentColor"/><circle cx="24" cy="24" r="11" opacity=".45"/></svg><h3>Klepni</h3><p>Pilot sám doběhne na místo, kam jsi klepl.</p></article>
-<article><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M8 40 38 10M26 10h12v12"/><path d="M8 32l6 2M14 26l6 2" opacity=".45"/></svg><h3>Švihni</h3><p>Dlouhý rychlý švih palcem a pilot udělá kotoul. V Titanu zapne trysky.</p></article>
-<article><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 28 8 40M28 20 40 8M8 32v8h8M40 16V8h-8"/></svg><h3>Dva prsty</h3><p>Od sebe přiblížíš, k sobě oddálíš kameru.</p></article>
+<article><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="24" cy="24" r="16" opacity=".45"/><circle cx="31" cy="19" r="6" fill="currentColor"/></svg><h3>Táhni</h3><p>Kam táhneš, tam pilot běží.</p></article>
+<article><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="24" cy="24" r="4" fill="currentColor"/><circle cx="24" cy="24" r="11" opacity=".45"/></svg><h3>Klepni</h3><p>Pilot doběhne na místo.</p></article>
+<article><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M8 40 38 10M26 10h12v12"/><path d="M8 32l6 2M14 26l6 2" opacity=".45"/></svg><h3>Švihni</h3><p>Rychlý dlouhý švih je kotoul. Titan zapne trysky.</p></article>
+<article><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 28 8 40M28 20 40 8M8 32v8h8M40 16V8h-8"/></svg><h3>Dva prsty</h3><p>Přiblížení a oddálení kamery.</p></article>
 </div>
 </section>
 <section id="vybava" class="band"><div class="wrap block"><div class="eyebrow"><i></i> Výbava</div><h2>Pilot nebo Titan<span>?</span></h2>
@@ -97,7 +92,7 @@ h2 span{color:#4fc3ff}
 <div class="orbit-head">
 <div><div class="eyebrow"><i></i> Stratagemy</div>
 <h2>Podpora z oběžné dráhy<span>.</span></h2>
-<p class="lead">Výsadková loď tě dopraví na povrch. Až tě roj obklíčí, označ cíl a přivolej podporu.</p></div>
+<p class="lead">Až tě roj obklíčí, označ cíl a přivolej podporu.</p></div>
 <div class="flight"><img loading="lazy" src="media/dropship.png" alt="Federální výsadková loď"></div>
 </div>
 <div class="orbit-grid">
@@ -108,9 +103,9 @@ h2 span{color:#4fc3ff}
 </div></div>
 </div></section>
 <section id="posadka" class="wrap block"><div class="eyebrow"><i></i> Posádka</div><h2>Kdo ti kryje záda<span>?</span></h2>
-<p class="lead">V sólové misi si vybereš jednoho parťáka. Každý pomůže v jiné situaci. V kooperaci hraješ s kamarádem.</p><div id="crew"></div>
+<p class="lead">Vezmi si jednoho parťáka, nebo hraj s kamarádem v kooperaci.</p><div id="crew"></div>
 </section>
-<section id="zakladna" class="band"><div class="wrap block base"><div class="screens"><img src="media/Zakladna.png" loading="lazy" alt="Pohled do jednotlivých palub mateřské lodi"></div><div><div class="eyebrow"><i></i> Základna</div><h2>Mezi výsadky<span>.</span></h2><p class="lead">Na mateřské lodi Horizon Jožko rozhoduješ, do čeho investovat kredity. Talenty ti zůstanou i po návratu z mise.</p>
+<section id="zakladna" class="band"><div class="wrap block base"><div class="screens"><img src="media/Zakladna.png" loading="lazy" alt="Pohled do jednotlivých palub mateřské lodi"></div><div><div class="eyebrow"><i></i> Základna</div><h2>Mezi výsadky<span>.</span></h2><p class="lead">Na lodi Horizon Jožko investuješ kredity do talentů, které ti zůstanou.</p>
 <div id="decks"></div></div></div></section>
 <section id="rezimy" class="wrap block"><div class="eyebrow"><i></i> Válečný stůl</div><h2>Šest dalších režimů<span>.</span></h2><div id="modes"></div><button type="button" class="btn ghost morebtn" id="moremodes" aria-controls="modes" aria-expanded="false">Zobrazit všech šest režimů</button>
 <p class="note">Ukázky pocházejí z vývojové verze hry. Online kooperace v této verzi vyžaduje připojení k hernímu serveru.</p></section>
@@ -119,8 +114,8 @@ h2 span{color:#4fc3ff}
 <div class="eyebrow"><i></i> Proč Dropfall</div><h2>Helldivers × Titanfall<span>.</span></h2>
 <div class="inspiration">
 <h3>Co když ti z oběžné dráhy přiletí druhý život?</h3>
-<p>Z Helldivers si bereme přivolávání podpory a napětí při evakuaci. Z Titanfallu ten okamžik, kdy do boje dopadne obří stroj a ty přebíráš řízení. V Dropfallu to na Kerberu zažiješ během pár minut na mobilu. Zavoláš Titana hned u hnízda, nebo si ho schováš na cestu zpátky?</p>
-<p>Fanoušci Helldivers 2 milují společné výsadky. Někteří ale v roce 2025 popisovali, jak jim po aktualizacích padala hra nebo klesal výkon. Část z nich si kvůli tomu dala pauzu. Studio Arrowhead pak odložilo část nového obsahu, aby se mohlo soustředit na opravy.</p>
+<p>Z Helldivers přivolávání podpory a napjatá evakuace. Z Titanfallu okamžik, kdy dopadne obří stroj a ty usedneš do kokpitu. V Dropfallu to zažiješ za pár minut na mobilu.</p>
+<p>Fanoušci Helldivers 2 milují společné výsadky, část z nich ale v roce 2025 odradily problémy s výkonem.</p>
 <details><summary>Jak blízko má k Dropfallu šest podobných her?</summary>
 <p>Hledali jsme tři věci v jedné misi. Přivoláš si palebnou podporu, z pěšáka se staneš pilotem mecha a nakonec tě čeká evakuace. Ze šesti porovnávaných her splňují všechny tři podmínky obě hry Helldivers. U tří mobilních titulů jsme celou kombinaci v popisu hry nenašli.</p>
 <ul>
@@ -131,15 +126,15 @@ h2 span{color:#4fc3ff}
 <p>Jde o výběr šesti her. <a href="https://www.reddit.com/r/helldivers2/comments/1n3nc3k/">Zkušenosti hráčů</a> a <a href="https://www.pcgamer.com/games/third-person-shooter/arrowhead-is-delaying-helldivers-2-updates-to-fix-its-performance-problems-were-focusing-way-more-on-addressing-these-issues-to-make-sure-this-sort-of-things-doesnt-happen-again/">vyjádření studia pro PC Gamer</a> dokládají problémy s výkonem. Počet odchodů z nich určit nelze.</p>
 </details></div>
 <div class="why">
-<article><strong>01</strong><div><h3>Celá mise za pár minut</h3><p>Výsadek, hnízdo, boss a evakuace za pár minut. Pilot střílí sám, hráč řídí pohyb a úhyby jedním palcem. Funguje na telefonu i v prohlížeči.</p></div></article>
-<article><strong>02</strong><div><h3>Rozhodnutí místo mačkání</h3><p>Kdy přivolat Titana, kam hodit orbitální úder, kterou ze tří karet vzít. Každý výsadek má jiný průběh podle toho, co si hráč vybere.</p></div></article>
-<article><strong>03</strong><div><h3>Titan jako vrchol mise</h3><p>Obří mech dopadne z oběžné dráhy mezi pilota a roj. Hráč přechází z pěšáka do stroje, a to je okamžik, který si zapamatuje.</p></div></article>
-<article><strong>04</strong><div><h3>Obsah na dlouho</h3><p>Tři planety s vlastními cíli, šest dalších režimů, čtyři parťáci, kooperace a základna s talenty, které se přenášejí mezi misemi.</p></div></article>
+<article><strong>01</strong><div><h3>Celá mise za pár minut</h3><p>Výsadek, hnízdo, boss a evakuace v jedné krátké hře. Na telefonu i v prohlížeči.</p></div></article>
+<article><strong>02</strong><div><h3>Rozhodnutí místo mačkání</h3><p>Kdy přivolat Titana, kam poslat úder, kterou kartu vzít.</p></div></article>
+<article><strong>03</strong><div><h3>Titan jako vrchol mise</h3><p>Mech dopadne mezi pilota a roj a ty přesedláš z pěšáka do stroje.</p></div></article>
+<article><strong>04</strong><div><h3>Obsah na dlouho</h3><p>Tři planety, šest režimů, čtyři parťáci, kooperace a základna.</p></div></article>
 </div>
 <div class="eyebrow" style="margin-top:56px"><i></i> Proč rok 2027</div>
 <div class="y27">
-<div><small>Portfolio</small><h3>Navazuje na strategii</h3><p>Mezi misemi rozhoduješ, do čeho investovat a kdy nasadit omezené posily. Hra staví na zkušenostech ze strategické větve.</p></div>
-<div><small>Technologie</small><h3>Nové v NoxEngine</h3><p>Oproti ukázce Tank Survivor přidává přechod z pilota do mecha, měnící se cíle mise a evakuaci pod tlakem.</p></div>
+<div><small>Portfolio</small><h3>Navazuje na strategii</h3><p>Investice mezi misemi navazují na naši strategickou větev.</p></div>
+<div><small>Technologie</small><h3>Nové v NoxEngine</h3><p>Proti Tank Survivor přidává přechod z pilota do mecha a evakuaci pod tlakem.</p></div>
 </div>
 </div></section>
 <section id="hlasuj" class="wrap block" style="text-align:center">
@@ -153,7 +148,7 @@ h2 span{color:#4fc3ff}
 <footer><div class="wrap"><a class="brand" href="#start"><img class="emb" src="emblem.webp" alt="">DROP<span>FALL</span></a><span>GameJam NOXGAMES 2026 · Vytvořeno v NoxEngine</span><a href="#start">Zpět nahoru ↑</a></div></footer>
 <dialog id="player"><div class="playerTop"><h3 id="filmTitle"></h3><button aria-label="Zavřít" id="close">×</button></div><video controls playsinline loop></video><p id="brief"></p><div id="chapters" class="tabs"></div></dialog>
 </div>
-<script src="app.js?v=game5"></script>
+<script src="app.js?v=game6"></script>
 
 </body>
 </html>

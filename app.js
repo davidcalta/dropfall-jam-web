@@ -54,10 +54,10 @@ $('#crew').innerHTML=[
  ['support','Aiden Marsh','Podpora','Označuje cíle, doplňuje munici a zkracuje čekání na podporu.']
 ].map(([id,name,role,copy])=>'<article><img loading="lazy" src="media/mate_'+id+'.webp" alt=""><small>'+role+'</small><h3>'+name+'</h3><p>'+copy+'</p></article>').join('')
 $('#decks').innerHTML=[
- ['Reaktor a hangár','Úroveň reaktoru určuje, kam až můžeš vylepšit ostatní paluby. Z hangáru odlétáš na další misi.'],
- ['Zbrojnice a můstek','Zbrojnice odemyká nové zbraně a zvyšuje poškození. Na můstku zlepšuješ podporu z oběžné dráhy.'],
- ['Ošetřovna a ubikace','Zvyš si maximální zdraví a zajisti si další posily pro případ, že výsadek nepůjde podle plánu.'],
- ['Nákladový prostor','Zásobovací drony sbírají kredity, i když nehraješ. Po návratu si je vyzvedni ve skladu.']
+ ['Reaktor a hangár','Reaktor určuje, kam až vylepšíš ostatní paluby.'],
+ ['Zbrojnice a můstek','Nové zbraně, vyšší poškození a lepší podpora z orbity.'],
+ ['Ošetřovna a ubikace','Víc zdraví a posily pro případ nouze.'],
+ ['Nákladový prostor','Drony sbírají kredity, i když nehraješ.']
 ].map(([a,b],i)=>'<details '+(!i?'open':'')+'><summary>'+a+'</summary><p>'+b+'</p></details>').join('')
 $('#modes').innerHTML=[
  ['Boss Hunt','Poraz tři bossy v kaldeře. Hledej zeleně označená slabá místa.'],
@@ -105,12 +105,12 @@ function heroMotion(){
 heroMotion()
 
 const calls=[
- ['Titan Drop','titan.png','titan_drop','Na Kerberu si přivolej Titana. Po dopadu převezmeš řízení a můžeš se pustit přímo do roje.'],
- ['Orbitální úder','st_orb.webp','orbital','Označ místo, kde se nepřátelé shlukují. Než dopadne první salva, dostaň se z červeného kruhu.'],
- ['Strafing Run','jet.webp','strafing','Zamiř podél řady nepřátel. Stíhačky shodí bomby v rychlém sledu a prorazí ti cestu rojem.'],
- ['Napalm','st_nap.webp','napalm','Nasměruj nálet podél cesty, po které se valí roj. Oheň zasáhne i brouky za první řadou.'],
- ['500kg bomba','bomb.webp','bomb500','Hoď maják doprostřed hejna a uhni z dosahu výbuchu.'],
- ['Zásoby','st_sup.webp','supply','Dochází munice? Přivolej zásobovací modul na místo, kam se dostaneš i uprostřed boje.']
+ ['Titan Drop','titan.png','titan_drop','Přivolej Titana a po dopadu převezmi řízení.'],
+ ['Orbitální úder','st_orb.webp','orbital','Označ shluk nepřátel a uteč z červeného kruhu.'],
+ ['Strafing Run','jet.webp','strafing','Stíhačky prorazí cestu podél celé řady nepřátel.'],
+ ['Napalm','st_nap.webp','napalm','Oheň zasáhne i brouky za první řadou.'],
+ ['500kg bomba','bomb.webp','bomb500','Hoď maják do hejna a uhni z dosahu.'],
+ ['Zásoby','st_sup.webp','supply','Dochází munice? Přivolej zásobovací modul.']
 ]
 const feed=$('#call-video'),still=matchMedia('(prefers-reduced-motion: reduce)')
 let visibleFeed=false, manualPause=false, chosen=-1
@@ -151,4 +151,3 @@ document.addEventListener('visibilitychange',playFeed)
 still.addEventListener('change',playFeed)
 
 $('#moremodes').onclick=e=>{$('#modes').classList.add('all');e.currentTarget.remove()}
-{const clip=$('#heroclip');const sync=()=>{if(still.matches||document.hidden)clip.pause();else clip.play().catch(()=>{})};still.addEventListener('change',sync);document.addEventListener('visibilitychange',sync);sync()}
