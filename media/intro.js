@@ -10,11 +10,13 @@
     "#dfIntro .b{position:absolute;font:700 15px system-ui,sans-serif;letter-spacing:.06em;color:#fff;border:1px solid #ffffff55;background:#0008;padding:10px 16px;border-radius:6px;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}" +
     "#dfIntro .skip{right:16px;bottom:calc(20px + env(safe-area-inset-bottom,0px))}" +
     "#dfIntro .skip{background-image:linear-gradient(90deg,#e0352bcc var(--h,0%),transparent var(--h,0%))}" +
-    "#dfIntro .play{left:50%;top:50%;transform:translate(-50%,-50%);font-size:20px;padding:18px 28px;background:#e0352bcc;border-color:#e0352b}";
+    "#dfIntro .play{left:50%;top:50%;transform:translate(-50%,-50%);width:88px;height:88px;padding:0;border-radius:50%;border:2px solid #ffffffcc;background:#0006;display:flex;align-items:center;justify-content:center;transition:transform .15s,background .15s}" +
+    "#dfIntro .play:hover{background:#0009;transform:translate(-50%,-50%) scale(1.06)}" +
+    "#dfIntro .play svg{width:34px;height:34px;margin-left:6px;fill:#fff}";
   document.head.appendChild(css);
   var o = document.createElement("div"); o.id = "dfIntro";
   o.innerHTML = '<video playsinline preload="auto" poster="' + base + 'intro_poster.jpg" src="' + base + 'intro.mp4"></video>' +
-    '<button class="b play">&#9654; PŘEHRÁT INTRO</button><button class="b skip">PŘESKOČIT &#8250;&#8250;</button>';
+    '<button class="b play" aria-label="Přehrát intro"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg></button><button class="b skip">PŘESKOČIT &#8250;&#8250;</button>';
   document.body.appendChild(o);
   var v = o.querySelector("video"), play = o.querySelector(".play");
   var gone = false;
