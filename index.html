@@ -138,19 +138,13 @@ h2 span{color:#4fc3ff}
 <div><small>Technologie</small><h3>Nové v NoxEngine</h3><p>Proti Tank Survivor přidává přechod z pilota do mecha a evakuaci pod tlakem.</p></div>
 </div>
 </div></section>
-<section id="hlasuj" class="dl"><div class="dl-art" aria-hidden="true"><div class="pan">
-<img class="l-bg" src="media/dl_ship_bg.webp" alt="" loading="lazy" data-speed=".12">
-<div class="rays" data-speed=".12"></div>
-<div class="eng" data-speed=".12"><i></i><i></i></div>
-<img class="dship" src="media/dl_dropship.webp" alt="" loading="lazy">
-<div class="shards" data-speed="-.25"></div>
-</div><img class="dl-logo" src="logo.webp" alt="" loading="lazy"></div><div class="dl-in">
-
+<section id="hlasuj" class="wrap block" style="text-align:center"><div class="vote-bg" aria-hidden="true"><video muted loop playsinline preload="none" poster="media/hero_poster.jpg" data-src="media/hero_loop.mp4"></video></div>
+<img class="vote-emb" src="emblem.webp" alt="" style="width:140px;margin:0 auto 18px">
 <div class="eyebrow" style="justify-content:center"><i></i> Federace potřebuje tebe</div>
 <h2>Kdo nebude hlasovat pro Dropfall<span>,</span><br>poletí na výsadek jako první<span>.</span></h2>
 <div class="actions" style="justify-content:center"><a class="btn" href="play/?desktop=1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4M7 21h10"/></svg>Hrát na PC</a><a class="btn mobile-play" href="mobile/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 18h4"/></svg>Hrát na mobilu</a><a class="btn ghost" href="#trailer"><svg><use href="#play"/></svg>Pustit trailer znovu</a></div>
 <p class="note" style="max-width:62ch;margin-inline:auto">Úmrtí při výsadku není pojistná událost. Žádná ryba nepřišla při natáčení k úhoně. Ve Federaci vládne čistá demokracie. Mech je vodotěsný, pravděpodobně. Pláště nechrání.</p>
-</div></section>
+</section>
 </main>
 <footer><div class="wrap"><a class="brand" href="#start"><img class="emb" src="emblem.webp" alt="">DROP<span>FALL</span></a><span>GameJam NOXGAMES 2026 · Vytvořeno v NoxEngine</span><a href="#start">Zpět nahoru ↑</a></div></footer>
 <dialog id="player"><div class="playerTop"><h3 id="filmTitle"></h3><button aria-label="Zavřít" id="close">×</button></div><video controls playsinline loop></video><p id="brief"></p><div id="chapters" class="tabs"></div></dialog>
@@ -188,39 +182,19 @@ b.style.cssText=`--img:url(media/bugs/${name}.webp);--ar:${ar};--w:${sz}px;--y:$
 b.style.setProperty('--t',`-${((n+bi*5)*d/14).toFixed(2)}s`);b.appendChild(document.createElement('i'));box.appendChild(b)})});})();
 </script>
 <style>
-#hlasuj{display:grid;grid-template-columns:min(42vw,600px) 1fr;align-items:center;background:#05070c;border-top:1px solid var(--line);overflow:hidden}
-.dl-in{padding:80px max(5vw,calc((100vw - 1200px)/2)) 80px 64px;text-align:left}
-.dl-in .eyebrow,.dl-in .actions{justify-content:flex-start!important}
-.dl-in p.note{margin-inline:0!important}
-.dl-art{position:relative;height:100%;min-height:min(100svh,900px);overflow:hidden}
-.dl-art .pan{position:absolute;inset:-1% 0 -8%}
-.dl-art .pan>*{position:absolute;inset:0;width:100%;height:100%}
-.l-bg{object-fit:cover;object-position:50% 0;animation:kb 24s ease-in-out infinite alternate}
-.rays{background:repeating-conic-gradient(from 0deg at 74% 6%,#ffe9b81c 0 2deg,transparent 2deg 9deg);mix-blend-mode:screen;-webkit-mask-image:radial-gradient(circle at 74% 6%,#000,transparent 60%);mask-image:radial-gradient(circle at 74% 6%,#000,transparent 60%);animation:rays 40s linear infinite;transform-origin:74% 6%}
-.rays:after{content:"";position:absolute;left:74%;top:6%;width:220px;height:220px;translate:-50% -50%;background:radial-gradient(#fff8,#ffd59a33 30%,transparent 70%);animation:pulse 3s ease-in-out infinite}
-.eng i{position:absolute;top:58%;width:24%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(#cfeaff,#4aa8ff88 35%,transparent 70%);mix-blend-mode:screen;animation:flick .18s steps(2) infinite alternate}
-.eng i:first-child{left:19%}.eng i:last-child{left:81%}
-.dship{width:22%!important;height:auto!important;inset:auto!important;left:39%!important;top:42%!important;opacity:0;filter:drop-shadow(0 0 12px #6cf8);animation:launch 9s ease-in infinite}
-.shards i{position:absolute;width:var(--s);height:calc(var(--s)*1.6);background:linear-gradient(135deg,#ffe7a8,#c8892e);clip-path:polygon(50% 0,100% 40%,60% 100%,0 60%);opacity:.75;animation:float var(--d) ease-in-out var(--t) infinite alternate}
-.shards i.c{background:linear-gradient(135deg,#bff4ff,#3ab8e0)}
-.dl-logo{position:absolute;left:50%;bottom:24px;translate:-50% 0;width:min(440px,84%);filter:drop-shadow(0 6px 24px #000);z-index:2}
-.dl-art:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,#05070cdd),linear-gradient(90deg,transparent 80%,#05070c);pointer-events:none;z-index:1}
-@keyframes kb{to{scale:1.08}}
-@keyframes rays{to{rotate:360deg}}
-@keyframes pulse{50%{opacity:.6;scale:1.15}}
-@keyframes flick{to{opacity:.7}}
-@keyframes launch{0%{opacity:0;transform:translate(0,0) scale(.25)}12%{opacity:1}70%{opacity:1}100%{opacity:0;transform:translate(14%,160%) scale(.9)}}
-@keyframes float{from{transform:translate(0,0) rotate(0)}to{transform:translate(var(--x),40px) rotate(160deg)}}
-@media(max-width:780px){#hlasuj{grid-template-columns:1fr}.dl-art{min-height:72svh}.dl-art:after{background:linear-gradient(transparent 55%,#05070c)}.dl-in{padding:32px 5% 64px;text-align:center}.dl-in .eyebrow,.dl-in .actions{justify-content:center!important}.dl-in p.note{margin-inline:auto!important}}
-@media(prefers-reduced-motion:reduce){.dl-art *{animation:none!important}.dship{opacity:0}}
+#hlasuj{position:relative;isolation:isolate;width:100%;max-width:none;padding-inline:5%;overflow:hidden}
+.vote-bg{position:absolute;inset:0;z-index:-1}
+.vote-bg video{width:100%;height:100%;object-fit:cover;object-position:50% 60%;opacity:.55;transform:translate3d(0,var(--vy,0),0) scale(1.15)}
+.vote-bg:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,#0b0f1888,#0b0f18 75%),linear-gradient(#0b0f18,transparent 25%,transparent 75%,#0b0f18)}
+.vote-emb{animation:hover 4s ease-in-out infinite;filter:drop-shadow(0 0 24px #ff5a3c55)}
+@keyframes hover{50%{transform:translateY(-10px) rotate(-1.5deg)}}
+@media(prefers-reduced-motion:reduce){.vote-bg video{display:none}}
 </style>
 <script>
-(()=>{const sec=document.getElementById('hlasuj');if(!sec)return;const sh=sec.querySelector('.shards');
-for(let n=0;n<16;n++){const i=document.createElement('i');i.className=n%3?'':'c';i.style.cssText=`left:${(n*61)%95}%;top:${(n*37)%85}%;--s:${6+(n*7)%12}px;--d:${7+(n%5)*2}s;--t:-${n*1.3}s;--x:${((n%2)*2-1)*(20+n*3)}px`;sh.appendChild(i)}
+(()=>{const sec=document.getElementById('hlasuj'),v=sec&&sec.querySelector('.vote-bg video');if(!v)return;
 if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-const L=[...sec.querySelectorAll('[data-speed]')];
-const f=()=>{const r=sec.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const o=r.top+r.height/2-innerHeight/2;L.forEach(e=>e.style.translate=`0 ${o*-e.dataset.speed}px`)};
-addEventListener('scroll',f,{passive:true});f();})();
+new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()})).observe(sec);
+addEventListener('scroll',()=>{const r=sec.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;sec.style.setProperty('--vy',(r.top+r.height/2-innerHeight/2)*-.15+'px')},{passive:true});})();
 </script>
 <script src="app.js?v=game6"></script>
 
