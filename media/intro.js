@@ -26,7 +26,7 @@
     v.pause(); o.style.opacity = "0";
     setTimeout(function () { v.removeAttribute("src"); v.load(); o.remove(); var c = document.getElementById("nox-canvas"); if (c) c.focus(); }, 500);
   }
-  function start(e) { if (e) e.stopPropagation(); if (gone) return; play.style.display = "none"; v.muted = false; v.play().catch(function () { v.muted = true; v.play().catch(done); }); }
+  function start(e) { if (e) e.stopPropagation(); if (gone) return; try { var de = document.documentElement; if (!matchMedia("(pointer:coarse)").matches && !document.fullscreenElement && de.requestFullscreen) de.requestFullscreen().catch(function () {}); } catch (x) {} play.style.display = "none"; v.muted = false; v.play().catch(function () { v.muted = true; v.play().catch(done); }); }
   play.addEventListener("click", start);
   v.addEventListener("click", function (e) { e.stopPropagation(); if (v.paused) start(); });
   o.querySelector(".skip").addEventListener("click", function (e) { e.stopPropagation(); done(); });
