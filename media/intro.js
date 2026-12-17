@@ -15,7 +15,7 @@
     "#dfIntro .play svg{width:34px;height:34px;margin-left:6px;fill:#fff}";
   document.head.appendChild(css);
   var o = document.createElement("div"); o.id = "dfIntro";
-  o.innerHTML = '<video playsinline preload="auto" poster="' + base + 'intro_poster.jpg" src="' + base + 'intro.mp4"></video>' +
+  o.innerHTML = '<video playsinline preload="metadata" poster="' + base + 'intro_poster.jpg" src="' + base + 'intro.mp4"></video>' +
     '<button class="b play" aria-label="Přehrát intro"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg></button><button class="b skip">PŘESKOČIT &#8250;&#8250;</button>';
   document.body.appendChild(o);
   var v = o.querySelector("video"), play = o.querySelector(".play");
