@@ -309,6 +309,31 @@ f.addEventListener('animationend',e=>{if(e.animationName==='roll')f.classList.re
 el.querySelectorAll('[data-n]').forEach(b=>{const n=+b.dataset.n,t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1200);b.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}),{threshold:.3});
 document.querySelectorAll('.why article,.y27>div').forEach(el=>io.observe(el))})();
 </script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module" src="base3d.js?v=3"></script>
+<style>
+#zakladna .screens{position:relative}
+.base3d{position:relative;width:100%;aspect-ratio:1/1;max-height:620px;border-radius:16px;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#1b2b44,#070b12 75%);border:1px solid #4fc3ff33;box-shadow:0 30px 60px -20px #000c}
+.base3d canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;cursor:grab;touch-action:pan-y}
+.base3d canvas:active{cursor:grabbing}
+.base3d.ready~.map3d{display:none}
+.base3d:not(.ready) canvas,.base3d:not(.ready) .b3-pin{opacity:0}
+.b3-load{position:absolute;inset:0;display:grid;place-items:center;color:#8d9aad;font:700 13px Arial,sans-serif;letter-spacing:1px}
+.base3d.ready .b3-load{display:none}
+.b3-hint{position:absolute;left:12px;bottom:10px;font:600 11px Arial,sans-serif;color:#8d9aad;letter-spacing:.5px;pointer-events:none}
+.b3-pin{position:absolute;left:0;top:0;display:flex;align-items:center;gap:6px;margin:-11px 0 0 -11px;padding:0;background:none;border:0;color:#fff;font:800 11px Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:opacity .2s;white-space:nowrap}
+.b3-pin i{width:22px;height:22px;border-radius:50%;background:#ff5c3b;border:2px solid #fff;box-shadow:0 0 0 4px #ff5c3b44,0 4px 8px #000a;position:relative;flex:none}
+.b3-pin i:before{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid #ff5c3b;animation:ping 1.8s ease-out infinite}
+.b3-pin span{background:#070b12cc;padding:4px 7px;border:1px solid #ffffff22;opacity:.85}
+.b3-pin.on i{background:#4fc3ff;box-shadow:0 0 0 5px #4fc3ff55,0 0 22px #4fc3ff}.b3-pin.on i:before{border-color:#4fc3ff}
+.b3-pin.on span{border-color:#4fc3ff;color:#4fc3ff;opacity:1}
+.b3-touch{display:none}
+.b3-out{position:absolute;right:12px;top:12px;z-index:3;padding:8px 12px;background:#070b12cc;color:#4fc3ff;border:1px solid #4fc3ff66;font:800 11px Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;cursor:pointer}
+.base3d:not(.ready) .b3-out{display:none}
+.base3d.locked .b3-touch{display:block;position:absolute;right:12px;bottom:10px;z-index:3;padding:9px 12px;background:#4fc3ff;color:#06121e;border:0;font:800 12px Arial,sans-serif;letter-spacing:1px;text-transform:uppercase}
+.base3d.locked canvas{pointer-events:none}
+@media(max-width:780px){.b3-pin span{display:none}.b3-hint{display:none}}
+</style>
 <script src="app.js?v=game9"></script>
 
 </body>
