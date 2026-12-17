@@ -50,7 +50,7 @@ h2 span{color:#4fc3ff}
 </div></header>
 <audio id="music" src="media/music_base_a.ogg" loop preload="none"></audio>
 <main>
-<section class="hero"><div class="art"></div><div class="wrap intro">
+<section class="hero"><div class="art"><video class="loop" muted loop playsinline autoplay preload="auto" poster="media/hero_poster.jpg" src="media/hero_loop.mp4" aria-hidden="true"></video></div><div class="wrap intro">
 <div class="eyebrow"><i></i> Mobilní sci-fi akce</div>
 <h1><img class="gamelogo" src="logo.webp" alt="DROPFALL: Extraction" width="1200" height="565"></h1>
 <p>Přivolej Titana, znič hnízdo a dostaň tým zpátky na loď.</p>
@@ -148,6 +148,20 @@ h2 span{color:#4fc3ff}
 <footer><div class="wrap"><a class="brand" href="#start"><img class="emb" src="emblem.webp" alt="">DROP<span>FALL</span></a><span>GameJam NOXGAMES 2026 · Vytvořeno v NoxEngine</span><a href="#start">Zpět nahoru ↑</a></div></footer>
 <dialog id="player"><div class="playerTop"><h3 id="filmTitle"></h3><button aria-label="Zavřít" id="close">×</button></div><video controls playsinline loop></video><p id="brief"></p><div id="chapters" class="tabs"></div></dialog>
 </div>
+<style>
+.hero .art{background:none!important}
+.hero .art:after{display:none}
+.art .loop{position:absolute;right:0;top:0;height:100%;width:min(100%,62vw);object-fit:cover;object-position:50% 58%;mask-image:linear-gradient(90deg,transparent,#000 30%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%);transform:translate3d(var(--px,0),var(--py,0),0) scale(1.06);transition:transform .25s ease-out}
+.hero h1 .gamelogo{transform:translate3d(calc(var(--px,0)*-.5),calc(var(--py,0)*-.5),0);transition:transform .25s ease-out}
+@media(max-width:780px){.art .loop{width:100%;object-position:50% 55%;mask-image:linear-gradient(#000 62%,transparent);-webkit-mask-image:linear-gradient(#000 62%,transparent)}}
+@media(prefers-reduced-motion:reduce){.art .loop{display:none}.hero .art{background:url(media/hero_poster.jpg) 50% 55%/cover!important}}
+</style>
+<script>
+(()=>{const h=document.querySelector('.hero'),v=h&&h.querySelector('video.loop');if(!v)return;
+new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting?v.play().catch(()=>{}):v.pause())).observe(h);
+if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+addEventListener('pointermove',e=>{h.style.setProperty('--px',(e.clientX/innerWidth-.5)*-24+'px');h.style.setProperty('--py',(e.clientY/innerHeight-.5)*-14+'px')},{passive:true})})();
+</script>
 <script src="app.js?v=game6"></script>
 
 </body>
