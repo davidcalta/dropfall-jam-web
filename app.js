@@ -1,4 +1,8 @@
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
+if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) {
+  all('a[href="play/"]').forEach(link => { link.href = 'mobile/' })
+}
 const worlds=[
  ['Kerberos IV','Red Dust','mission','kerberos','Probij se kaňonem, polož bombu u hnízda a doběhni k evakuační lodi.','Na začátku jsi pěšák. Titana můžeš povolat z oběžné dráhy. Rozmysli si, jestli ho potřebuješ u hnízda, nebo až při obraně přistávací zóny.'],
  ['Boreas','Titan Blitz','blitz','boreas','Přežij sněhovou bouři, proraz ledovou stěnu a vyčisti podzemní úl.','Prvních 90 sekund drž pozici na povrchu. Po průlomu do jeskyně se už čas neodpočítává. Sleduj pulzy v ledu, které tě dovedou k hnízdu.'],
@@ -31,11 +35,10 @@ $('#sound').onclick=()=>{if(soundOn){music.pause();soundState(false)}else startM
 const kit=[
  [['Puška AR-23','Přesnější dávky, když se na chvíli zastavíš.','ar'],['Brokovnice SG-8','Sedm projektilů v každém výstřelu proti roji zblízka.','sg'],['Odstřelovačka BR-50','Pomalá, ale prorazí pancíř i řadu nepřátel.','dm'],['Dvojice pistolí DP-17','Každá ruka sleduje jiný cíl a má vlastních 14 nábojů.','dual']],
  [['Minigun','Na Pelagu začínáš s minigunem. Další systémy instaluješ během ponoru.'],['Plamenomet','Uvolní cestu, když se roj dostane až k trupu. Hlídej zásobu paliva.'],['Raketové moduly','Salva zasáhne skupinu nepřátel. Mezi salvami potřebuje čas na přebití.'],['Pancéřování','Vylepšení trupu ti pomůže přežít zásah, kterému už nestihneš uhnout.']],
- [['Letecká podpora','Označ místo pro bombu, nálet, napalm nebo orbitální úder.'],['Obrana pozice','Přivolej automatickou věž nebo palebnou podporu ze vzduchu.'],['Zásobování','Vyžádej si zásoby před dalším střetem. Každá schopnost má vlastní dobu obnovy.'],['Titan Drop','Na Kerberu si můžeš do výsadku vzít možnost přivolat vlastního Titana.']]
 ]
 const unitButtons=all('.units button')
 function renderKit(i){
- const icons=[[],['sh_mg.webp','sh_fl.webp','sh_rk.webp','ti_plate.png'],['st_jet.webp','st_gun.webp','st_sup.webp','titan.png']]
+ const icons=[[],['sh_mg.webp','sh_fl.webp','sh_rk.webp','ti_plate.png']]
  return kit[i].map(([name,text,img],j)=>{
   const file=img?'gun_'+img+'.webp':icons[i][j]
   return `<article><img loading="lazy" src="media/${file}" alt=""><div><h3>${name}</h3><p>${text}</p></div></article>`
@@ -47,7 +50,7 @@ function showKit(i){
 }
 unitButtons.forEach((button,i)=>button.onclick=()=>showKit(i))
 showKit(0)
-$('#supportKit').innerHTML=renderKit(2)
+
 $('#crew').innerHTML=[
  ['dps','BOB-7','Útok','Přidá vlastní palbu i orbitální údery.'],
  ['tank','Julian Reyes','Obrana','Světlicí odláká nejbližší roj na sebe.'],
@@ -104,3 +107,47 @@ function heroMotion(){
  reduced.addEventListener('change',update)
 }
 heroMotion()
+
+const calls=[
+ ['Titan Drop','titan.png','↑ → ↓ ←','titan_drop','Na Kerberu si přivolej Titana. Po dopadu převezmeš řízení a můžeš se pustit přímo do roje.'],
+ ['Orbitální úder','st_orb.webp','→ → ↓','orbital','Označ místo, kde se nepřátelé shlukují. Než dopadne první salva, dostaň se z červeného kruhu.'],
+ ['Napalm','st_nap.webp','← ↓ →','napalm','Nasměruj nálet podél cesty, po které se valí roj. Oheň zasáhne i brouky za první řadou.'],
+ ['500kg bomba','bomb.webp','↑ ↓','bomb500','Hoď maják doprostřed hejna a uhni z dosahu výbuchu.'],
+ ['Zásoby','st_sup.webp','↓ ↓ ↑','supply','Dochází munice? Přivolej zásobovací modul na místo, kam se dostaneš i uprostřed boje.']
+]
+const feed=$('#call-video'),still=matchMedia('(prefers-reduced-motion: reduce)')
+let visibleFeed=false, manualPause=false, chosen=-1
+function playFeed(){
+ if(visibleFeed && !document.hidden && !still.matches && !manualPause){
+  feed.play().catch(()=>{})
+ }else if(!visibleFeed || document.hidden || still.matches) feed.pause()
+}
+function chooseCall(i){
+ const [title,,code,file,text]=calls[i]
+ if(chosen===i){feed.currentTime=0;feed.play().catch(()=>{});return}
+ chosen=i
+ all('#calls button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i))
+ $('#call-title').textContent=title
+ $('#call-text').textContent=text
+ feed.setAttribute('aria-label','Ukázka ze hry – '+title)
+ feed.src='media/call_'+file+'.mp4'
+ manualPause=false
+ playFeed()
+}
+calls.forEach(([title,icon,code],i)=>{
+ const b=document.createElement('button')
+ b.setAttribute('aria-controls','call-video')
+ b.innerHTML=`<img src="media/${icon}" alt="" loading="lazy"><span>${title}</span><small aria-label="Kód pro Veteran ${code}">${code}</small>`
+ b.onclick=()=>chooseCall(i)
+ $('#calls').append(b)
+})
+chooseCall(0)
+feed.onpause=()=>{if(visibleFeed && !document.hidden && !feed.seeking && feed.currentTime>0)manualPause=true}
+feed.onplay=()=>{manualPause=false}
+new IntersectionObserver(([entry])=>{
+ visibleFeed=entry.isIntersecting
+ $('#orbita').classList.toggle('on-air',visibleFeed)
+ playFeed()
+},{threshold:.1}).observe(feed)
+document.addEventListener('visibilitychange',playFeed)
+still.addEventListener('change',playFeed)

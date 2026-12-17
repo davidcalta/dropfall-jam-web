@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Dropfall: Extraction – mobilní sci-fi akce na jeden palec. GameJam NOXGAMES 2026.">
 <title>Dropfall: Extraction</title>
-<link rel="stylesheet" href="site.css?v=embers1">
+<link rel="stylesheet" href="site.css?v=orbit2">
 <style>
 /* additions to site.css: pitch trailer + why sections, same visual language */
 header{top:env(safe-area-inset-top,0px)}
@@ -37,7 +37,7 @@ h2 span{color:#4fc3ff}
 </defs></svg>
 <header><div class="wrap head">
 <a href="#start" class="brand"><img class="emb" src="emblem.webp" alt="">DROP<span>FALL</span></a>
-<nav id="links"><a href="#start" class="active">Úvod</a><a href="#trailer">Trailer</a><a href="#mise">Mise</a><a href="#vybava">Výbava</a><a href="#posadka">Posádka</a><a href="#zakladna">Základna</a><a href="#rezimy">Režimy</a><a href="#proc">Proč Dropfall</a><a href="#hlasuj">Hlasuj</a></nav>
+<nav id="links"><a href="#start" class="active">Úvod</a><a href="#trailer">Trailer</a><a href="#mise">Mise</a><a href="#vybava">Výbava</a><a href="#orbita">Orbita</a><a href="#posadka">Posádka</a><a href="#zakladna">Základna</a><a href="#rezimy">Režimy</a><a href="#proc">Proč Dropfall</a><a href="#hlasuj">Hlasuj</a></nav>
 <button id="sound" aria-pressed="false" aria-label="Hudba ze hry"><i><b></b><b></b><b></b><b></b><b></b></i><span>Hudba</span> <em>OFF</em></button>
 <button id="menu" aria-label="Navigace" aria-controls="links" aria-expanded="false">☰</button>
 </div></header>
@@ -52,7 +52,7 @@ h2 span{color:#4fc3ff}
 
 <section class="wrap block first" id="trailer">
 <div class="pitch">
-<video controls playsinline preload="metadata" poster="shot_3.webp" src="media/trailer.mp4"></video>
+<video controls playsinline preload="metadata" poster="shot_3.webp" src="media/trailer.mp4?v=cs2"></video>
 <div><div class="eyebrow"><i></i> Pitch trailer</div><h2>Federace potřebuje tebe<span>.</span></h2>
 <p class="lead">Dvouminutové vysílání Federace TV: jak se hraje, Titan, výbava, parťáci a pár výbuchů navíc. Ostatní záběry na stránce jsou přímo ze hry.</p></div>
 </div>
@@ -70,7 +70,20 @@ h2 span{color:#4fc3ff}
 <button type="button" aria-controls="kit" aria-pressed="false"><img src="media/titan.png" alt="" loading="lazy"><span><small>02 / Mech</small><b>Titan</b><em>Pancíř a palebná síla</em></span></button>
 </div>
 <div id="kit" aria-live="polite"></div>
-<details class="support"><summary>Podpora z oběžné dráhy</summary><div id="supportKit"></div></details>
+</div></section>
+<section id="orbita"><div class="wrap block">
+<div class="orbit-head">
+<div><div class="eyebrow"><i></i> Stratagemy</div>
+<h2>Podpora z oběžné dráhy<span>.</span></h2>
+<p class="lead">Výsadková loď tě dopraví na povrch. Až tě roj obklíčí, označ cíl a přivolej podporu. Při hře na obtížnost Veteran nejdřív zadej kód ze šipek.</p></div>
+<div class="flight"><img loading="lazy" src="media/dropship.png" alt="Federální výsadková loď"></div>
+</div>
+<div class="orbit-grid">
+<div id="calls" role="group" aria-label="Ukázky stratagemů"></div>
+<div class="feed">
+<video id="call-video" aria-label="Ukázka stratagemu" muted loop playsinline controls preload="none"></video>
+<div aria-live="polite"><h3 id="call-title"></h3><p id="call-text"></p></div>
+</div></div>
 </div></section>
 <section id="posadka" class="wrap block"><div class="eyebrow"><i></i> Posádka</div><h2>Kdo ti kryje záda<span>?</span></h2>
 <p class="lead">V sólové misi si vybereš jednoho parťáka. Každý pomůže v jiné situaci. V kooperaci hraješ s kamarádem.</p><div id="crew"></div>
@@ -106,7 +119,7 @@ h2 span{color:#4fc3ff}
 <footer><div class="wrap"><a class="brand" href="#start"><img class="emb" src="emblem.webp" alt="">DROP<span>FALL</span></a><span>GameJam NOXGAMES 2026 · Vytvořeno v NoxEngine</span><a href="#start">Zpět nahoru ↑</a></div></footer>
 <dialog id="player"><div class="playerTop"><h3 id="filmTitle"></h3><button aria-label="Zavřít" id="close">×</button></div><video controls playsinline loop></video><p id="brief"></p><div id="chapters" class="tabs"></div></dialog>
 </div>
-<script src="app.js?v=embers1"></script>
+<script src="app.js?v=orbit3"></script>
 
 </body>
 </html>
