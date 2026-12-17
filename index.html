@@ -138,7 +138,7 @@ h2 span{color:#4fc3ff}
 <div><small>Technologie</small><h3>Nové v NoxEngine</h3><p>Proti Tank Survivor přidává přechod z pilota do mecha a evakuaci pod tlakem.</p></div>
 </div>
 </div></section>
-<section id="hlasuj" class="wrap block" style="text-align:center"><div class="vote-bg" aria-hidden="true"><video muted loop playsinline preload="none" poster="media/hero_poster.jpg" data-src="media/hero_loop.mp4"></video></div><div class="swarm swarm2" aria-hidden="true"></div>
+<section id="hlasuj" class="wrap block" style="text-align:center"><div class="vote-bg" aria-hidden="true"><video muted loop playsinline preload="none" poster="media/hero_poster.jpg" data-src="media/hero_loop.mp4"></video></div><div class="squad" aria-hidden="true"><div class="march"><img src="media/squad/mate_support.webp" alt="" style="--t:-0.00s"><img src="media/squad/mate_medic.webp" alt="" style="--t:-0.17s"><img src="media/squad/mate_dps.webp" alt="" style="--t:-0.34s"><img src="media/squad/mate_tank.webp" alt="" style="--t:-0.51s"><img src="media/squad/pilot.webp" alt="" style="--t:-0.68s"><img class="mech" src="media/squad/titan.webp" alt="" style="--t:-.4s"></div></div>
 <img class="vote-emb" src="emblem.webp" alt="" style="width:140px;margin:0 auto 18px">
 <div class="eyebrow" style="justify-content:center"><i></i> Federace potřebuje tebe</div>
 <h2>Kdo nebude hlasovat pro Dropfall<span>,</span><br>poletí na výsadek jako první<span>.</span></h2>
@@ -188,7 +188,13 @@ b.style.setProperty('--t',`-${((n+bi*5)*d/14).toFixed(2)}s`);b.appendChild(docum
 .vote-bg:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,#0b0f1888,#0b0f18 75%),linear-gradient(#0b0f18,transparent 25%,transparent 75%,#0b0f18)}
 .vote-emb{animation:hover 4s ease-in-out infinite;filter:drop-shadow(0 0 24px #ff5a3c55)}
 @keyframes hover{50%{transform:translateY(-10px) rotate(-1.5deg)}}
-.swarm2{position:absolute;left:0;right:0;bottom:0;margin:0;z-index:-1;opacity:.85}
+.squad{position:absolute;left:0;right:0;bottom:0;height:190px;overflow:hidden;z-index:-1;pointer-events:none;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.march{position:absolute;bottom:6px;left:0;display:flex;align-items:flex-end;gap:6px;animation:march 26s linear -9s infinite}
+.march img{height:150px;width:auto;filter:drop-shadow(0 10px 8px #000a);animation:bob .55s ease-in-out var(--t) infinite alternate}
+.march img.mech{height:180px;margin-left:24px;animation-duration:.8s}
+@keyframes march{from{transform:translateX(-110%)}to{transform:translateX(100vw)}}
+@keyframes bob{from{transform:translateY(0) rotate(-1.5deg)}to{transform:translateY(-7px) rotate(1.5deg)}}
+@media(max-width:780px){.march img{height:100px}.march img.mech{height:122px}.squad{height:130px}#hlasuj{padding-bottom:130px!important}}
 @media(prefers-reduced-motion:reduce){.vote-bg video{display:none}}
 </style>
 <script>
