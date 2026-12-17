@@ -155,11 +155,11 @@
 <script type="module">
   // The bridge and the game's web modules are in place before the engine starts.
   import "./nox/modules.js";
-  import init, { start } from "./pkg/nox_game.js?v=8e62d21130fbdbdc";
+  import init, { start } from "./pkg/nox_game.js?v=842d3c7d9a48c27c";
   // The game's content parts (nox build web lists them), fetched while the module compiles.
-  const PACK = [["pkg/game-e894b5c68cd22e9a-0.noxpack", 4000000], ["pkg/game-e894b5c68cd22e9a-1.noxpack", 4000000], ["pkg/game-e894b5c68cd22e9a-2.noxpack", 4000000], ["pkg/game-e894b5c68cd22e9a-3.noxpack", 4000000], ["pkg/game-e894b5c68cd22e9a-4.noxpack", 4000000], ["pkg/game-e894b5c68cd22e9a-5.noxpack", 4000000], ["pkg/game-e894b5c68cd22e9a-6.noxpack", 4000000], ["pkg/game-e894b5c68cd22e9a-7.noxpack", 4000000], ["pkg/game-e894b5c68cd22e9a-8.noxpack", 4000000], ["pkg/game-e894b5c68cd22e9a-9.noxpack", 4000000], ["pkg/game-e894b5c68cd22e9a-10.noxpack", 4000000], ["pkg/game-e894b5c68cd22e9a-11.noxpack", 4000000], ["pkg/game-e894b5c68cd22e9a-12.noxpack", 4000000], ["pkg/game-e894b5c68cd22e9a-13.noxpack", 4000000], ["pkg/game-e894b5c68cd22e9a-14.noxpack", 4000000], ["pkg/game-e894b5c68cd22e9a-15.noxpack", 4000000], ["pkg/game-e894b5c68cd22e9a-16.noxpack", 4000000], ["pkg/game-e894b5c68cd22e9a-17.noxpack", 4000000], ["pkg/game-e894b5c68cd22e9a-18.noxpack", 4000000], ["pkg/game-e894b5c68cd22e9a-19.noxpack", 4000000], ["pkg/game-e894b5c68cd22e9a-20.noxpack", 4000000], ["pkg/game-e894b5c68cd22e9a-21.noxpack", 4000000], ["pkg/game-e894b5c68cd22e9a-22.noxpack", 4000000], ["pkg/game-e894b5c68cd22e9a-23.noxpack", 4000000], ["pkg/game-e894b5c68cd22e9a-24.noxpack", 4000000], ["pkg/game-e894b5c68cd22e9a-25.noxpack", 4000000], ["pkg/game-e894b5c68cd22e9a-26.noxpack", 4000000], ["pkg/game-e894b5c68cd22e9a-27.noxpack", 3566394]];
+  const PACK = [["pkg/game-a0d478867927045f-0.noxpack", 4000000], ["pkg/game-a0d478867927045f-1.noxpack", 4000000], ["pkg/game-a0d478867927045f-2.noxpack", 4000000], ["pkg/game-a0d478867927045f-3.noxpack", 4000000], ["pkg/game-a0d478867927045f-4.noxpack", 4000000], ["pkg/game-a0d478867927045f-5.noxpack", 4000000], ["pkg/game-a0d478867927045f-6.noxpack", 4000000], ["pkg/game-a0d478867927045f-7.noxpack", 4000000], ["pkg/game-a0d478867927045f-8.noxpack", 4000000], ["pkg/game-a0d478867927045f-9.noxpack", 4000000], ["pkg/game-a0d478867927045f-10.noxpack", 4000000], ["pkg/game-a0d478867927045f-11.noxpack", 4000000], ["pkg/game-a0d478867927045f-12.noxpack", 4000000], ["pkg/game-a0d478867927045f-13.noxpack", 4000000], ["pkg/game-a0d478867927045f-14.noxpack", 4000000], ["pkg/game-a0d478867927045f-15.noxpack", 4000000], ["pkg/game-a0d478867927045f-16.noxpack", 4000000], ["pkg/game-a0d478867927045f-17.noxpack", 4000000], ["pkg/game-a0d478867927045f-18.noxpack", 4000000], ["pkg/game-a0d478867927045f-19.noxpack", 4000000], ["pkg/game-a0d478867927045f-20.noxpack", 4000000], ["pkg/game-a0d478867927045f-21.noxpack", 4000000], ["pkg/game-a0d478867927045f-22.noxpack", 4000000], ["pkg/game-a0d478867927045f-23.noxpack", 4000000], ["pkg/game-a0d478867927045f-24.noxpack", 4000000], ["pkg/game-a0d478867927045f-25.noxpack", 4000000], ["pkg/game-a0d478867927045f-26.noxpack", 4000000], ["pkg/game-a0d478867927045f-27.noxpack", 3578625]];
   const hide = () => { const l = document.getElementById("loading"); l.style.opacity = 0; setTimeout(() => l.remove(), 450); };
-
+  
   const msg = document.getElementById("msg");
   const bar = document.querySelector("#bar i");
   bar.style.cssText = "animation:none;width:0%;transition:width .18s";
@@ -195,7 +195,7 @@
   try {
     progress(2, "Starting engine…");
     const [engine] = await Promise.all([init(),window.noxGpu]);
-    const size = 111566394;
+    const size = 111578625;
     const ptr = engine.__wbindgen_malloc(size,1) >>> 0;
     const pack = new Uint8Array(engine.memory.buffer,ptr,size);
     const copies = [];
