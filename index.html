@@ -244,7 +244,7 @@ f.addEventListener('animationend',e=>{if(e.animationName==='roll')f.classList.re
 .mate-stats div{display:grid;grid-template-columns:80px 1fr;align-items:center;gap:12px;font:700 12px Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;color:#8d9aad}
 .mate-stats b{height:8px;background:repeating-linear-gradient(90deg,#ffffff14 0 calc(20% - 3px),transparent calc(20% - 3px) 20%);position:relative}
 .mate-stats b:after{content:"";position:absolute;inset:0;width:calc(var(--v)*20% - 3px);background:var(--mc);box-shadow:0 0 10px var(--mc);animation:bar .6s cubic-bezier(.2,.8,.3,1) both}
-#crew .mate-pic{height:100%;margin:0}#crew .mate-tabs img{height:74px;margin:0;filter:none}
+#crew .mate-pic{position:absolute;bottom:0;left:50%;translate:-50% 0;height:100%;max-width:none;margin:0}#crew .mate-tabs img{height:74px;margin:0;filter:none}
 @media(max-width:780px){#crew .mate-tabs img{height:54px}}
 @keyframes breathe{50%{scale:1.012 1.018}}
 @keyframes mglow{to{opacity:.7}}
@@ -254,7 +254,25 @@ f.addEventListener('animationend',e=>{if(e.animationName==='roll')f.classList.re
 @media(max-width:780px){#crew{grid-template-columns:1fr!important}.mate-stage{height:340px}.mate-tabs img{height:54px}.mate-tabs button{font-size:10px;letter-spacing:.5px}.mate-body li{font-size:15px}}
 @media(prefers-reduced-motion:reduce){.mate-pic,.mate-glow{animation:none!important}}
 </style>
-<script src="app.js?v=game7"></script>
+<style>
+#zakladna .screens{perspective:1100px}
+.map3d{position:relative;display:block;width:min(100%,400px);margin:0 auto;transform:rotateX(var(--rx,34deg)) rotateY(var(--ry,0deg)) rotateZ(-8deg);transform-style:preserve-3d;transition:transform .4s cubic-bezier(.2,.8,.3,1);box-shadow:0 40px 60px -20px #000c,0 0 0 1px #4fc3ff55,0 0 40px #4fc3ff22;border-radius:14px}
+#zakladna .map3d img{display:block;border-radius:14px;width:100%;max-width:none;height:auto}
+.map3d:after{content:"";position:absolute;inset:0;border-radius:14px;background:repeating-linear-gradient(0deg,#4fc3ff0d 0 1px,transparent 1px 4px),linear-gradient(120deg,transparent 40%,#bfe9ff22 50%,transparent 60%) 0 0/300% 100%;animation:scan 6s linear infinite;pointer-events:none}
+@keyframes scan{to{background-position:0 0,-300% 0}}
+.map3d .pin{position:absolute;width:26px;height:26px;translate:-50% -50%;border-radius:50%;border:2px solid #fff;background:#ff5c3b;box-shadow:0 0 0 4px #ff5c3b44,0 6px 10px #000a;cursor:pointer;z-index:2;padding:0;transition:.2s}
+.map3d .pin:before{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid #ff5c3b;animation:ping 1.8s ease-out infinite}
+.map3d .pin.on{background:#4fc3ff;scale:1.25;box-shadow:0 0 0 5px #4fc3ff55,0 0 24px #4fc3ff}
+.map3d .pin.on:before{border-color:#4fc3ff}
+@keyframes ping{from{opacity:.9;scale:.6}to{opacity:0;scale:1.8}}
+#modes article{grid-template-columns:auto minmax(0,1fr)!important;transition:background .25s}
+#modes article:hover{background:linear-gradient(90deg,#ff5c3b14,transparent)}
+.mode-ico{display:grid;justify-items:center;gap:6px}
+.mode-ico svg{width:46px;height:46px;color:#4fc3ff;transition:transform .3s,color .3s}
+#modes article:hover .mode-ico svg{transform:scale(1.15) rotate(-6deg);color:#ff5c3b}
+@media(prefers-reduced-motion:reduce){.map3d:after,.map3d .pin:before{animation:none}}
+</style>
+<script src="app.js?v=game8"></script>
 
 </body>
 </html>

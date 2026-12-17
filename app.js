@@ -68,6 +68,16 @@ $('#decks').innerHTML=[
  ['Ošetřovna a ubikace','Víc zdraví a posily pro případ nouze.'],
  ['Nákladový prostor','Drony sbírají kredity, i když nehraješ.']
 ].map(([a,b],i)=>'<details '+(!i?'open':'')+'><summary>'+a+'</summary><p>'+b+'</p></details>').join('')
+{const shot=$('#zakladna .screens'),img=shot&&shot.querySelector('img');if(img){
+ const pins=[[[49,40],[50,84]],[[55,27],[80,40]],[[20,40],[20,55]],[[78,62]]]
+ const map=document.createElement('div');map.className='map3d';img.replaceWith(map);map.append(img)
+ const ds=all('#decks details')
+ pins.forEach((ps,d)=>ps.forEach(([x,y])=>{const b=document.createElement('button');b.className='pin';b.dataset.d=d;b.style.left=x+'%';b.style.top=y+'%';b.setAttribute('aria-label',ds[d].querySelector('summary').textContent);b.onclick=()=>{ds.forEach((e,j)=>e.open=j===d)};map.append(b)}))
+ const sync=()=>{const d=ds.findIndex(e=>e.open);all('.map3d .pin').forEach(b=>b.classList.toggle('on',+b.dataset.d===d))}
+ ds.forEach(e=>e.addEventListener('toggle',()=>{if(e.open)ds.forEach(o=>{if(o!==e)o.open=false});sync()}));sync()
+ if(matchMedia('(hover:hover) and (pointer:fine)').matches){shot.onpointermove=e=>{const r=shot.getBoundingClientRect();map.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*16+'deg');map.style.setProperty('--rx',(34-((e.clientY-r.top)/r.height-.5)*12)+'deg')};shot.onpointerleave=()=>{map.style.removeProperty('--rx');map.style.removeProperty('--ry')}}
+}}
+const MODE_ICONS={"Boss Hunt": "<circle cx=\"24\" cy=\"24\" r=\"14\"/><path d=\"M24 4v10M24 34v10M4 24h10M34 24h10\"/><circle cx=\"24\" cy=\"24\" r=\"3\" fill=\"currentColor\"/>", "Outrun the Fire": "<path d=\"M24 44c-8 0-13-5-13-12 0-8 7-11 8-19 5 3 7 8 6 12 2-1 4-4 4-7 5 4 8 9 8 14 0 7-5 12-13 12z\"/><path d=\"M24 44c-3 0-5-2-5-5 0-4 4-5 5-9 3 3 5 5 5 9 0 3-2 5-5 5z\" fill=\"currentColor\"/>", "Titan Horde": "<path d=\"M24 5l16 6v11c0 11-7 18-16 21C15 40 8 33 8 22V11z\"/><path d=\"M15 21h18M15 28h18\" opacity=\".55\"/>", "Titan Siege": "<path d=\"M12 44V18l-4-4V6h6v4h4V6h4v4h4V6h4v4h4V6h6v8l-4 4v26z\"/><path d=\"M20 44v-9a4 4 0 0 1 8 0v9\"/>", "Titan Duel": "<path d=\"M8 8l22 22M8 8h7M8 8v7M40 8L18 30M40 8h-7M40 8v7\"/><path d=\"M26 34l8 8M14 42l8-8M30 30l4 4M18 30l-4 4\"/>", "2v2 Arena": "<circle cx=\"11\" cy=\"14\" r=\"4\"/><circle cx=\"20\" cy=\"18\" r=\"4\"/><circle cx=\"37\" cy=\"14\" r=\"4\"/><circle cx=\"28\" cy=\"18\" r=\"4\"/><path d=\"M5 34c0-6 3-9 6-9M14 38c0-6 3-9 6-9s6 3 6 9M43 34c0-6-3-9-6-9M34 38c0-6-3-9-6-9\"/><path d=\"M24 4v6\" opacity=\".55\"/>"}
 $('#modes').innerHTML=[
  ['Boss Hunt','Poraz tři bossy v kaldeře. Hledej zeleně označená slabá místa.'],
  ['Outrun the Fire','Oheň se blíží. Utíkej na sever a zkus překonat svůj rekord v metrech.'],
@@ -75,7 +85,7 @@ $('#modes').innerHTML=[
  ['Titan Siege','Veď vlastní roj jednou ze dvou tras, prolom obranu věží a znič nepřátelské jádro.'],
  ['Titan Duel','Vyhraj dvě kola v souboji Titanů. Ke konci kola se bezpečná oblast zmenšuje.'],
  ['2v2 Arena','Bojuj ve dvojici proti druhému týmu. Zápas získá první tým se třemi vítěznými koly.']
-].map(([n,d],i)=>'<article><strong>0'+(i+1)+'</strong><div><h3>'+n+'</h3><p>'+d+'</p></div></article>').join('')
+].map(([n,d],i)=>'<article><span class="mode-ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">'+MODE_ICONS[n]+'</svg><strong>0'+(i+1)+'</strong></span><div><h3>'+n+'</h3><p>'+d+'</p></div></article>').join('')
 function menu(open){$('#links').classList.toggle('open',open);$('#menu').setAttribute('aria-expanded',open);$('#menu').textContent=open?'×':'☰'}
 $('#menu').onclick=()=>menu(!$('#links').classList.contains('open'))
 $('#links').onclick=()=>menu(false)
