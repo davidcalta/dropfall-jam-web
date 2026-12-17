@@ -32,8 +32,8 @@
 <body>
 <div id="stage"><canvas id="nox-canvas" tabindex="0"></canvas></div>
 <div id="loading"><b>Dropfall: Extraction</b><div id="bar"><i></i></div><span id="msg">Loading…</span><span id="err"></span></div>
-<script src="../media/loading.js?v=1"></script>
 <script src="../media/intro.js?v=5"></script>
+<script src="../media/loading.js?v=1"></script>
 <script>
   // Audio unlock + diagnostics. The engine opens its AudioContext after the first tap
   // (autoplay policy); Safari may still create it suspended, so every later gesture
@@ -165,7 +165,7 @@
   import "./nox/modules.js";
   import init, { start } from "./pkg/nox_game.js?v=cf81a5c901aa0f31";
   // The game's content parts (nox build web lists them), fetched while the module compiles.
-  const PACK = [["pkg/game-58e25a1dbd6fd274-0.noxpack", 4000000], ["pkg/game-58e25a1dbd6fd274-1.noxpack", 4000000], ["pkg/game-58e25a1dbd6fd274-2.noxpack", 4000000], ["pkg/game-58e25a1dbd6fd274-3.noxpack", 4000000], ["pkg/game-58e25a1dbd6fd274-4.noxpack", 4000000], ["pkg/game-58e25a1dbd6fd274-5.noxpack", 4000000], ["pkg/game-58e25a1dbd6fd274-6.noxpack", 4000000], ["pkg/game-58e25a1dbd6fd274-7.noxpack", 4000000], ["pkg/game-58e25a1dbd6fd274-8.noxpack", 4000000], ["pkg/game-58e25a1dbd6fd274-9.noxpack", 4000000], ["pkg/game-58e25a1dbd6fd274-10.noxpack", 4000000], ["pkg/game-58e25a1dbd6fd274-11.noxpack", 4000000], ["pkg/game-58e25a1dbd6fd274-12.noxpack", 4000000], ["pkg/game-58e25a1dbd6fd274-13.noxpack", 4000000], ["pkg/game-58e25a1dbd6fd274-14.noxpack", 4000000], ["pkg/game-58e25a1dbd6fd274-15.noxpack", 4000000], ["pkg/game-58e25a1dbd6fd274-16.noxpack", 4000000], ["pkg/game-58e25a1dbd6fd274-17.noxpack", 4000000], ["pkg/game-58e25a1dbd6fd274-18.noxpack", 4000000], ["pkg/game-58e25a1dbd6fd274-19.noxpack", 4000000], ["pkg/game-58e25a1dbd6fd274-20.noxpack", 4000000], ["pkg/game-58e25a1dbd6fd274-21.noxpack", 4000000], ["pkg/game-58e25a1dbd6fd274-22.noxpack", 4000000], ["pkg/game-58e25a1dbd6fd274-23.noxpack", 4000000], ["pkg/game-58e25a1dbd6fd274-24.noxpack", 4000000], ["pkg/game-58e25a1dbd6fd274-25.noxpack", 4000000], ["pkg/game-58e25a1dbd6fd274-26.noxpack", 4000000], ["pkg/game-58e25a1dbd6fd274-27.noxpack", 3623138]];
+  const PACK = [["pkg/game-2b4ad7a231676430-0.noxpack", 4000000], ["pkg/game-2b4ad7a231676430-1.noxpack", 4000000], ["pkg/game-2b4ad7a231676430-2.noxpack", 4000000], ["pkg/game-2b4ad7a231676430-3.noxpack", 4000000], ["pkg/game-2b4ad7a231676430-4.noxpack", 4000000], ["pkg/game-2b4ad7a231676430-5.noxpack", 4000000], ["pkg/game-2b4ad7a231676430-6.noxpack", 4000000], ["pkg/game-2b4ad7a231676430-7.noxpack", 4000000], ["pkg/game-2b4ad7a231676430-8.noxpack", 4000000], ["pkg/game-2b4ad7a231676430-9.noxpack", 4000000], ["pkg/game-2b4ad7a231676430-10.noxpack", 4000000], ["pkg/game-2b4ad7a231676430-11.noxpack", 4000000], ["pkg/game-2b4ad7a231676430-12.noxpack", 4000000], ["pkg/game-2b4ad7a231676430-13.noxpack", 4000000], ["pkg/game-2b4ad7a231676430-14.noxpack", 4000000], ["pkg/game-2b4ad7a231676430-15.noxpack", 4000000], ["pkg/game-2b4ad7a231676430-16.noxpack", 4000000], ["pkg/game-2b4ad7a231676430-17.noxpack", 4000000], ["pkg/game-2b4ad7a231676430-18.noxpack", 4000000], ["pkg/game-2b4ad7a231676430-19.noxpack", 4000000], ["pkg/game-2b4ad7a231676430-20.noxpack", 4000000], ["pkg/game-2b4ad7a231676430-21.noxpack", 4000000], ["pkg/game-2b4ad7a231676430-22.noxpack", 4000000], ["pkg/game-2b4ad7a231676430-23.noxpack", 4000000], ["pkg/game-2b4ad7a231676430-24.noxpack", 4000000], ["pkg/game-2b4ad7a231676430-25.noxpack", 4000000], ["pkg/game-2b4ad7a231676430-26.noxpack", 4000000], ["pkg/game-2b4ad7a231676430-27.noxpack", 4000000], ["pkg/game-2b4ad7a231676430-28.noxpack", 158782]];
   const hide = () => { const l = document.getElementById("loading"); l.style.opacity = 0; setTimeout(() => l.remove(), 450); };
   
   const msg = document.getElementById("msg");
@@ -177,7 +177,7 @@
       const abort = new AbortController();
       const timeout = setTimeout(()=>abort.abort(),45000);
       try {
-        const response = await fetch(attempt===0?"https://cdn.jsdelivr.net/gh/davidcalta/dropfall-jam-web@a200cf1d7946dcbd0b21586ddb6698399b32ceec/mobile/"+url:url,{signal:abort.signal,cache:attempt>1?"reload":"default"});
+        const response = await fetch(url,{signal:abort.signal,cache:attempt?"reload":"default"});
         if (!response.ok) throw Error("HTTP "+response.status);
         const stream = response.body.pipeThrough(new DecompressionStream("gzip"));
         // Drain directly into WASM. A retry rewinds both the write cursor and dedup table.
@@ -203,7 +203,7 @@
   try {
     progress(2, "Starting engine…");
     const [engine] = await Promise.all([init(),window.noxGpu]);
-    const size = 111623138;
+    const size = 112158782;
     const ptr = engine.__wbindgen_malloc(size,1) >>> 0;
     const pack = new Uint8Array(engine.memory.buffer,ptr,size);
     const copies = [];
