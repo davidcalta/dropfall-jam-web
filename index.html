@@ -93,7 +93,7 @@ h2 span{color:#4fc3ff}
 <div><div class="eyebrow"><i></i> Stratagemy</div>
 <h2>Podpora z oběžné dráhy<span>.</span></h2>
 <p class="lead">Až tě roj obklíčí, označ cíl a přivolej podporu.</p></div>
-<div class="flight" title="Klikni"><div class="tilt"><video class="xform" src="media/ship_transform.mp4" poster="media/ship_transform.jpg" muted loop playsinline autoplay preload="auto" aria-label="Výsadková loď se mění z vrtulníku na stíhačku a ponorku"></video><div class="xlab" aria-hidden="true"><span>Atmosféra</span><span>Vesmír</span><span>Hlubina</span></div></div></div>
+<div class="flight" title="Klikni"><div class="tilt"><video class="xform" data-src="media/ship_transform.mp4" poster="media/ship_transform.jpg" muted loop playsinline preload="none" aria-label="Výsadková loď se mění z vrtulníku na stíhačku a ponorku"></video><div class="xlab" aria-hidden="true"><span>Atmosféra</span><span>Vesmír</span><span>Hlubina</span></div></div></div>
 </div>
 <div class="orbit-grid">
 <div id="calls" role="group" aria-label="Ukázky stratagemů"></div>
@@ -209,7 +209,7 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches)sec.addEventListener('
 t.style.setProperty('--ry',c(x)*16+'deg');t.style.setProperty('--rx',c(-y)*12+'deg');t.style.setProperty('--tx',c(x)*14+'px');t.style.setProperty('--ty',c(y)*10+'px')});
 sec.addEventListener('pointerleave',()=>['--rx','--ry','--tx','--ty'].forEach(k=>t.style.removeProperty(k)));
 f.addEventListener('click',()=>{f.classList.remove('roll');void f.offsetWidth;f.classList.add('roll')});
-const xv=f.querySelector('.xform'),xl=[...f.querySelectorAll('.xlab span')];if(xv)xv.addEventListener('timeupdate',()=>{const t=xv.currentTime,k=t>=1.7&&t<4?1:t>=5.5&&t<7.9?2:0;xl.forEach((e,i)=>e.classList.toggle('on',i===k))});
+const xv=f.querySelector('.xform'),xl=[...f.querySelectorAll('.xlab span')];if(xv)new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){if(!xv.src)xv.src=xv.dataset.src;xv.play().catch(()=>{})}else xv.pause()}),{rootMargin:'200px'}).observe(xv);if(xv)xv.addEventListener('timeupdate',()=>{const t=xv.currentTime,k=t>=1.7&&t<4?1:t>=5.5&&t<7.9?2:0;xl.forEach((e,i)=>e.classList.toggle('on',i===k))});
 f.addEventListener('animationend',e=>{if(e.animationName==='roll')f.classList.remove('roll')});})();
 </script>
 <style>
