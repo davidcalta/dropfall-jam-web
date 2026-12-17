@@ -127,6 +127,7 @@ function chooseCall(i){
  $('#call-title').textContent=title
  $('#call-text').textContent=text
  feed.setAttribute('aria-label','Ukázka ze hry – '+title)
+ feed.poster='media/call_'+file+'.webp'
  feed.src='media/call_'+file+'.mp4?v=game1'
  manualPause=false
  playFeed()
@@ -148,3 +149,6 @@ new IntersectionObserver(([entry])=>{
 },{threshold:.1}).observe(feed)
 document.addEventListener('visibilitychange',playFeed)
 still.addEventListener('change',playFeed)
+
+$('#moremodes').onclick=e=>{$('#modes').classList.add('all');e.currentTarget.remove()}
+{const clip=$('#heroclip');const sync=()=>{if(still.matches||document.hidden)clip.pause();else clip.play().catch(()=>{})};still.addEventListener('change',sync);document.addEventListener('visibilitychange',sync);sync()}

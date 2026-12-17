@@ -25,7 +25,17 @@ h1 .gamelogo{width:100%;height:auto;filter:drop-shadow(0 14px 30px #000a)}
 .eyebrow i{box-shadow:5px 0 var(--ink),9px 0 #4fc3ff}
 h2 span{color:#4fc3ff}
 .btn.ghost{border-color:#4fc3ff99}
-@media(max-width:780px){.pitch,.why,.y27{grid-template-columns:1fr}}
+.y27{grid-template-columns:repeat(2,minmax(0,1fr))}
+.heroclip{margin:22px 0 0;max-width:460px}
+.heroclip video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#000;border:1px solid #4fc3ff66;box-shadow:0 18px 50px #000a}
+.heroclip figcaption{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#9fb3c8;margin-top:8px}
+.controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:20px}
+.controls article{background:linear-gradient(#152230,#0c131d);border:1px solid #ffffff15;padding:20px}
+.controls svg{width:44px;height:44px;color:#4fc3ff;margin-bottom:12px}
+.controls h3{margin:0 0 6px}
+.morebtn{display:none}
+@media(max-width:780px){.pitch,.why,.y27{grid-template-columns:1fr}.controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+#modes:not(.all) article:nth-child(n+4){display:none}.morebtn{display:inline-flex;margin-top:8px}}
 </style>
 </head>
 <body>
@@ -37,7 +47,7 @@ h2 span{color:#4fc3ff}
 </defs></svg>
 <header><div class="wrap head">
 <a href="#start" class="brand"><img class="emb" src="emblem.webp" alt="">DROP<span>FALL</span></a>
-<nav id="links"><a href="#start" class="active">Úvod</a><a href="#trailer">Trailer</a><a href="#mise">Mise</a><a href="#vybava">Výbava</a><a href="#orbita">Orbita</a><a href="#posadka">Posádka</a><a href="#zakladna">Základna</a><a href="#rezimy">Režimy</a><a href="#proc">Proč Dropfall</a><a href="#hlasuj">Hlasuj</a></nav>
+<nav id="links"><a href="#start" class="active">Úvod</a><a href="#trailer">Trailer</a><a href="#mise">Mise</a><a href="#ovladani">Ovládání</a><a href="#vybava">Výbava</a><a href="#orbita">Orbita</a><a href="#posadka">Posádka</a><a href="#zakladna">Základna</a><a href="#rezimy">Režimy</a><a href="#proc">Proč Dropfall</a><a href="#hlasuj">Hlasuj</a></nav>
 <button id="sound" aria-pressed="false" aria-label="Hudba ze hry"><i><b></b><b></b><b></b><b></b><b></b></i><span>Hudba</span> <em>OFF</em></button>
 <button id="menu" aria-label="Navigace" aria-controls="links" aria-expanded="false">☰</button>
 </div></header>
@@ -48,6 +58,7 @@ h2 span{color:#4fc3ff}
 <h1><img class="gamelogo" src="logo.webp" alt="DROPFALL: Extraction" width="1200" height="565"></h1>
 <p>Za zády máš roj. Před sebou poslední odvoz. Přivolej Titana, znič hnízdo a dostaň svůj tým zpátky na loď.</p>
 <div class="actions"><a class="btn" href="play/?desktop=1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4M7 21h10"/></svg>Hrát na PC</a><a class="btn mobile-play" href="mobile/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 18h4"/></svg>Hrát na mobilu</a><a class="btn ghost" href="#trailer"><svg><use href="#play"/></svg>Pitch trailer</a></div>
+<figure class="heroclip"><video id="heroclip" src="media/call_titan_drop.mp4?v=game1" poster="media/call_titan_drop.webp" autoplay muted loop playsinline preload="metadata" aria-label="Záběr ze hry: Titan dopadá na Kerberu"></video><figcaption>Přímo ze hry · Titan Drop na Kerberu</figcaption></figure>
 </div></section>
 
 <section class="wrap block first" id="trailer">
@@ -63,6 +74,17 @@ h2 span{color:#4fc3ff}
 <h2>Tři planety<span>.</span> Tři mise<span>.</span></h2>
 <div id="worlds"></div>
 <div class="loop"><div><strong>01</strong><h3>Výsadek</h3><p>Na palubě vyber cíl, vybavení a parťáka. V terénu pilot střílí automaticky. Ty vybíráš cestu a načasuješ úhyb.</p></div><div><strong>02</strong><h3>Vylepšení</h3><p>Posbírej zkušenosti a vyber jednu ze tří karet. Posílíš současnou výbavu, nebo zkusíš novou kombinaci?</p></div><div><strong>03</strong><h3>Návrat</h3><p>Splň úkol výsadku. Na Kerberu pak zavolej odvoz a vydrž do přistání. Na lodi utratíš získané kredity.</p></div></div>
+</section>
+<section class="wrap block" id="ovladani">
+<div class="eyebrow"><i></i> Ovládání na mobilu</div>
+<h2>Stačí jeden palec<span>.</span></h2>
+<p class="lead">Pilot střílí sám. Ty řídíš, kudy půjde a kdy uhne.</p>
+<div class="controls">
+<article><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="24" cy="24" r="16" opacity=".45"/><circle cx="31" cy="19" r="6" fill="currentColor"/></svg><h3>Táhni</h3><p>Polož palec kamkoli na obrazovku. Kam táhneš, tam pilot běží.</p></article>
+<article><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="24" cy="24" r="4" fill="currentColor"/><circle cx="24" cy="24" r="11" opacity=".45"/></svg><h3>Klepni</h3><p>Pilot sám doběhne na místo, kam jsi klepl.</p></article>
+<article><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M8 40 38 10M26 10h12v12"/><path d="M8 32l6 2M14 26l6 2" opacity=".45"/></svg><h3>Švihni</h3><p>Dlouhý rychlý švih palcem a pilot udělá kotoul. V Titanu zapne trysky.</p></article>
+<article><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 28 8 40M28 20 40 8M8 32v8h8M40 16V8h-8"/></svg><h3>Dva prsty</h3><p>Od sebe přiblížíš, k sobě oddálíš kameru.</p></article>
+</div>
 </section>
 <section id="vybava" class="band"><div class="wrap block"><div class="eyebrow"><i></i> Výbava</div><h2>Pilot nebo Titan<span>?</span></h2>
 <div class="units" role="group" aria-label="Vyber výzbroj">
@@ -90,7 +112,7 @@ h2 span{color:#4fc3ff}
 </section>
 <section id="zakladna" class="band"><div class="wrap block base"><div class="screens"><img src="media/Zakladna.png" loading="lazy" alt="Pohled do jednotlivých palub mateřské lodi"></div><div><div class="eyebrow"><i></i> Základna</div><h2>Mezi výsadky<span>.</span></h2><p class="lead">Na mateřské lodi Horizon Jožko rozhoduješ, do čeho investovat kredity. Talenty ti zůstanou i po návratu z mise.</p>
 <div id="decks"></div></div></div></section>
-<section id="rezimy" class="wrap block"><div class="eyebrow"><i></i> Válečný stůl</div><h2>Šest dalších režimů<span>.</span></h2><div id="modes"></div>
+<section id="rezimy" class="wrap block"><div class="eyebrow"><i></i> Válečný stůl</div><h2>Šest dalších režimů<span>.</span></h2><div id="modes"></div><button type="button" class="btn ghost morebtn" id="moremodes" aria-controls="modes" aria-expanded="false">Zobrazit všech šest režimů</button>
 <p class="note">Ukázky pocházejí z vývojové verze hry. Online kooperace v této verzi vyžaduje připojení k hernímu serveru.</p></section>
 
 <section id="proc" class="band"><div class="wrap block">
@@ -116,7 +138,6 @@ h2 span{color:#4fc3ff}
 </div>
 <div class="eyebrow" style="margin-top:56px"><i></i> Proč rok 2027</div>
 <div class="y27">
-<div><small>Akvizice</small><h3>Nízké CPI</h3><p>Reklama stojí na jedné čitelné scéně ze hry: Titan dopadne mezi roj a pilota. Pitch trailer ukazuje, jak z toho udělat vtipné kreativy.</p></div>
 <div><small>Portfolio</small><h3>Navazuje na strategii</h3><p>Mezi misemi rozhoduješ, do čeho investovat a kdy nasadit omezené posily. Hra staví na zkušenostech ze strategické větve.</p></div>
 <div><small>Technologie</small><h3>Nové v NoxEngine</h3><p>Oproti ukázce Tank Survivor přidává přechod z pilota do mecha, měnící se cíle mise a evakuaci pod tlakem.</p></div>
 </div>
@@ -132,7 +153,7 @@ h2 span{color:#4fc3ff}
 <footer><div class="wrap"><a class="brand" href="#start"><img class="emb" src="emblem.webp" alt="">DROP<span>FALL</span></a><span>GameJam NOXGAMES 2026 · Vytvořeno v NoxEngine</span><a href="#start">Zpět nahoru ↑</a></div></footer>
 <dialog id="player"><div class="playerTop"><h3 id="filmTitle"></h3><button aria-label="Zavřít" id="close">×</button></div><video controls playsinline loop></video><p id="brief"></p><div id="chapters" class="tabs"></div></dialog>
 </div>
-<script src="app.js?v=game4"></script>
+<script src="app.js?v=game5"></script>
 
 </body>
 </html>
