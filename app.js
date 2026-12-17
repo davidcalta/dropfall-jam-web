@@ -53,14 +53,18 @@ const mates=[
  ['medic','Marcus Kade','MEDIC','Léčení','#7dff6a',[2,3,5],['Léčí tě, když jsi do 10 metrů od něj.','Pod 45 % zdraví ti pošle rychlou dávku.','Nejlepší volba na těžkou obtížnost.']],
  ['support','Aiden Marsh','SUPPORT','Podpora','#4fc3ff',[2,3,5],['Doplňuje munici do ramenní zbraně.','Zkracuje čekání na stratagemy.','Značí nejtužší brouky a pod 35 % zdraví tě kryje štítem.']]
 ]
-$('#crew').innerHTML='<div class="mate-stage"><div class="mate-glow"></div><img class="mate-pic" alt=""><div class="mate-tag"></div></div><div class="mate-info"><div class="mate-tabs" role="tablist">'+mates.map(([id,,role],i)=>'<button role="tab" data-i="'+i+'"><img src="media/mate_'+id+'.webp" alt=""><span>'+role+'</span></button>').join('')+'</div><div class="mate-body" aria-live="polite"></div></div>'
+$('#crew').innerHTML='<div class="mate-stage"><div class="mate-glow"></div><img class="mate-pic" alt=""><div class="mate-tag"></div></div><div class="mate-info"><div class="mate-tabs" role="tablist">'+mates.map(([id,,role],i)=>'<button role="tab" data-i="'+i+'"><img src="media/mate_'+id+'.webp" alt=""><span><img class="ri" src="media/role_'+id+'.png" alt="">'+role+'</span><u></u></button>').join('')+'</div><div class="mate-body" aria-live="polite"></div></div>'
 function pickMate(i){const [id,name,role,cz,col,st,ab]=mates[i],c=$('#crew');c.style.setProperty('--mc',col)
  all('.mate-tabs button').forEach((b,j)=>b.setAttribute('aria-selected',j===i))
  const pic=c.querySelector('.mate-pic');pic.classList.remove('swap');void pic.offsetWidth;pic.src='media/mate_'+id+'.webp';pic.alt=name;pic.classList.add('swap')
  c.querySelector('.mate-tag').textContent=role
- c.querySelector('.mate-body').innerHTML='<small>'+role+' · '+cz+'</small><h3>'+name+'</h3><ul>'+ab.map(a=>'<li>'+a+'</li>').join('')+'</ul><div class="mate-stats">'+['Útok','Obrana','Podpora'].map((n,k)=>'<div><span>'+n+'</span><b style="--v:'+st[k]+'"></b></div>').join('')+'</div>'}
-all('.mate-tabs button').forEach(b=>b.onclick=()=>pickMate(+b.dataset.i))
+ c.querySelector('.mate-body').innerHTML='<small><img class="ri" src="media/role_'+id+'.png" alt="">'+role+' · '+cz+'</small><h3>'+name+'</h3><ul>'+ab.map(a=>'<li>'+a+'</li>').join('')+'</ul><div class="mate-stats">'+['Útok','Obrana','Podpora'].map((n,k)=>'<div><span>'+n+'</span><b style="--v:'+st[k]+'"></b></div>').join('')+'</div>'}
+let mateCur=0,mateHold=false,mateUser=0
+const mateNext=()=>{if(mateHold||Date.now()<mateUser||document.hidden)return;mateCur=(mateCur+1)%mates.length;pickMate(mateCur)}
+all('.mate-tabs button').forEach(b=>b.onclick=()=>{mateCur=+b.dataset.i;mateUser=Date.now()+15000;pickMate(mateCur)})
+$('#crew').onpointerenter=()=>{mateHold=true;$('#crew').classList.add('hold')};$('#crew').onpointerleave=()=>{mateHold=false;$('#crew').classList.remove('hold')}
 pickMate(0)
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(mateNext,5000)
 {const st=$('#crew .mate-stage');if(matchMedia('(hover:hover) and (pointer:fine)').matches){st.onpointermove=e=>{const r=st.getBoundingClientRect();st.style.setProperty('--rx',((e.clientY-r.top)/r.height-.5)*-10+'deg');st.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*14+'deg')};st.onpointerleave=()=>{st.style.removeProperty('--rx');st.style.removeProperty('--ry')}}}
 $('#decks').innerHTML=[
  ['Reaktor a hangár','Reaktor určuje, kam až vylepšíš ostatní paluby.'],
