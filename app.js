@@ -110,7 +110,7 @@ const calls=[
  ['Strafing Run','jet.webp','strafing','Stíhačky prorazí cestu podél celé řady nepřátel.'],
  ['Napalm','st_nap.webp','napalm','Oheň zasáhne i brouky za první řadou.'],
  ['500kg bomba','bomb.webp','bomb500','Hoď maják do hejna a uhni z dosahu.'],
- ['Zásoby','st_sup.webp','supply','Dochází munice? Přivolej zásobovací modul.']
+ ['Gunship','st_gunship.png','gunship','Gunship krouží nad bojištěm a kropí roj z palubních děl.']
 ]
 const feed=$('#call-video'),still=matchMedia('(prefers-reduced-motion: reduce)')
 let visibleFeed=false, manualPause=false, chosen=-1
@@ -129,6 +129,7 @@ function chooseCall(i){
  feed.setAttribute('aria-label','Ukázka ze hry – '+title)
  feed.poster='media/call_'+file+'.webp'
  feed.src='media/call_'+file+'.mp4?v=game1'
+ feed.onerror=()=>{feed.removeAttribute('src');feed.poster='media/call_'+file+'.webp'}
  manualPause=false
  playFeed()
 }

@@ -94,7 +94,7 @@ h2 span{color:#4fc3ff}
 <div><div class="eyebrow"><i></i> Stratagemy</div>
 <h2>Podpora z oběžné dráhy<span>.</span></h2>
 <p class="lead">Až tě roj obklíčí, označ cíl a přivolej podporu.</p></div>
-<div class="flight"><img loading="lazy" src="media/dropship.png" alt="Federální výsadková loď"></div>
+<div class="flight" title="Klikni"><div class="tilt"><img loading="lazy" src="media/dropship.png" alt="Federální výsadková loď"><div class="rotors" aria-hidden="true"><i style="left:26%;top:55%"></i><i style="left:71%;top:51%"></i><b style="left:46%;top:62%"></b></div></div></div>
 </div>
 <div class="orbit-grid">
 <div id="calls" role="group" aria-label="Ukázky stratagemů"></div>
@@ -195,6 +195,31 @@ b.style.setProperty('--t',`-${((n+bi*5)*d/14).toFixed(2)}s`);b.appendChild(docum
 if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
 new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()})).observe(sec);
 addEventListener('scroll',()=>{const r=sec.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;sec.style.setProperty('--vy',(r.top+r.height/2-innerHeight/2)*-.15+'px')},{passive:true});})();
+</script>
+<style>
+.flight{perspective:900px;cursor:pointer}
+.flight:before{animation:ringspin 38s linear infinite}
+.flight:after{animation:ringspin 55s linear infinite reverse}
+@keyframes ringspin{from{transform:rotate(-17deg) scale(1)}50%{transform:rotate(-17deg) scale(1.04)}to{transform:rotate(-17deg) scale(1)}}
+.flight .tilt{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translate3d(var(--tx,0),var(--ty,0),0);transition:transform .35s cubic-bezier(.2,.8,.3,1)}
+.flight .rotors{pointer-events:none;position:absolute;width:129%;aspect-ratio:1;top:48%;left:50%;transform:translate(-50%,-50%);animation:orbitFlight 7s ease-in-out infinite alternate paused}
+.on-air .flight .rotors{animation-play-state:running}
+.rotors i{position:absolute;width:21%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:conic-gradient(from 0deg,#cfe6ff30,transparent 18%,#cfe6ff26 33%,transparent 52%,#cfe6ff30 66%,transparent 85%);filter:blur(1.5px);animation:rotor .12s linear infinite;mix-blend-mode:screen}
+.rotors b{position:absolute;width:14%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(#9fe8ff88,transparent 65%);mix-blend-mode:screen;animation:glow 1.6s ease-in-out infinite alternate}
+@keyframes rotor{to{rotate:360deg}}
+@keyframes glow{from{opacity:.35}to{opacity:.9}}
+.flight.roll .tilt{animation:roll .9s cubic-bezier(.5,0,.3,1)}
+@keyframes roll{40%{transform:translate3d(-6%,-8%,0) rotate(-14deg) scale(1.05)}100%{transform:none}}
+.flight.roll .tilt img{filter:drop-shadow(0 15px 14px #0008) drop-shadow(0 0 18px #6cf)}
+@media(prefers-reduced-motion:reduce){.rotors i,.flight:before,.flight:after{animation:none}}
+</style>
+<script>
+(()=>{const f=document.querySelector('#orbita .flight');if(!f)return;const t=f.querySelector('.tilt'),sec=document.getElementById('orbita');
+if(matchMedia('(hover:hover) and (pointer:fine)').matches)sec.addEventListener('pointermove',e=>{const r=f.getBoundingClientRect(),x=(e.clientX-(r.left+r.width/2))/r.width,y=(e.clientY-(r.top+r.height/2))/r.height,c=v=>Math.max(-1,Math.min(1,v));
+t.style.setProperty('--ry',c(x)*16+'deg');t.style.setProperty('--rx',c(-y)*12+'deg');t.style.setProperty('--tx',c(x)*14+'px');t.style.setProperty('--ty',c(y)*10+'px')});
+sec.addEventListener('pointerleave',()=>['--rx','--ry','--tx','--ty'].forEach(k=>t.style.removeProperty(k)));
+f.addEventListener('click',()=>{f.classList.remove('roll');void f.offsetWidth;f.classList.add('roll')});
+f.addEventListener('animationend',e=>{if(e.animationName==='roll')f.classList.remove('roll')});})();
 </script>
 <script src="app.js?v=game6"></script>
 
