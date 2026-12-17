@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Dropfall: Extraction – mobilní sci-fi akce na jeden palec. GameJam NOXGAMES 2026.">
+<title>Dropfall: Extraction</title>
+<link rel="stylesheet" href="site.css">
+<style>
+/* additions to site.css: pitch trailer + why sections, same visual language */
+header{top:env(safe-area-inset-top,0px)}
+
+h1 .gamelogo{width:100%;height:auto;filter:drop-shadow(0 14px 30px #000a)}
+.brand .emb{width:64px;height:auto;margin-right:12px;transform:skew(6deg)}
+.pitch{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:5%;align-items:center}
+.pitch video{width:100%;aspect-ratio:16/9;background:#000;border:1px solid #435264;box-shadow:0 18px 60px #0008}
+.pitch .lead{margin-bottom:18px}
+.why{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.why article{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;border-top:1px solid var(--line);padding:22px 0 6px}
+.why strong{margin-top:5px}
+.why img{grid-column:1/-1;width:100%;aspect-ratio:16/9;object-fit:cover;border:1px solid #ffffff1a;margin-top:6px}
+.y27{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:12px}
+.y27>div{background:linear-gradient(#152230,#0c131d);border:1px solid #ffffff15;padding:24px}
+.y27 small{display:block;margin-bottom:10px}
+.eyebrow i{box-shadow:5px 0 var(--ink),9px 0 #4fc3ff}
+h2 span{color:#4fc3ff}
+.btn.ghost{border-color:#4fc3ff99}
+@media(max-width:780px){.pitch,.why,.y27{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="start">
+<svg aria-hidden="true" style="position:absolute;width:0;height:0"><defs>
+<symbol id="mark" viewBox="0 0 56 48"><path d="M0 5h16l12 15L40 5h16L45 16h-5L28 32 16 16h-5ZM9 20h6l13 17 13-17h6L28 46ZM22 5l6-5 6 5-6 9Z" fill="currentColor"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 3v18l15-9z" fill="currentColor"/></symbol>
+</defs></svg>
+<header><div class="wrap head">
+<a href="#start" class="brand"><img class="emb" src="emblem.webp" alt="">DROP<span>FALL</span></a>
+<nav id="links"><a href="#start" class="active">Úvod</a><a href="#trailer">Trailer</a><a href="#mise">Mise</a><a href="#vybava">Výbava</a><a href="#posadka">Posádka</a><a href="#zakladna">Základna</a><a href="#rezimy">Režimy</a><a href="#proc">Proč Dropfall</a><a href="#hlasuj">Hlasuj</a></nav>
+<button id="sound" aria-pressed="false" aria-label="Hudba ze hry"><i><b></b><b></b><b></b><b></b><b></b></i><span>Hudba</span> <em>OFF</em></button>
+<button id="menu" aria-label="Navigace" aria-controls="links" aria-expanded="false">☰</button>
+</div></header>
+<audio id="music" src="media/music_base_a.ogg" loop preload="none"></audio>
+<main>
+<section class="hero"><div class="art"></div><div class="wrap intro">
+<div class="eyebrow"><i></i> Mobilní sci-fi akce</div>
+<h1><img class="gamelogo" src="logo.webp" alt="DROPFALL: Extraction" width="1200" height="565"></h1>
+<p>Za zády máš roj. Před sebou poslední odvoz. Přivolej Titana, znič hnízdo a dostaň svůj tým zpátky na loď.</p>
+<div class="actions"><a class="btn" href="play/">Hrát v prohlížeči <svg><use href="#arrow"/></svg></a><a class="btn ghost" href="#trailer"><svg><use href="#play"/></svg>Pitch trailer</a></div>
+</div></section>
+
+<section class="wrap block first" id="trailer">
+<div class="pitch">
+<video controls playsinline preload="metadata" poster="shot_3.webp" src="media/trailer.mp4"></video>
+<div><div class="eyebrow"><i></i> Pitch trailer</div><h2>Federace potřebuje tebe<span>.</span></h2>
+<p class="lead">Dvouminutové vysílání Federace TV: jak se hraje, Titan, výbava, parťáci a pár výbuchů navíc. Ostatní záběry na stránce jsou přímo ze hry.</p></div>
+</div>
+</section>
+
+<section class="wrap block" id="mise">
+<div class="eyebrow"><i></i> Kampaň</div>
+<h2>Tři planety<span>.</span> Tři mise<span>.</span></h2>
+<div id="worlds"></div>
+<div class="loop"><div><strong>01</strong><h3>Výsadek</h3><p>Na palubě vyber cíl, vybavení a parťáka. V terénu pilot střílí automaticky. Ty vybíráš cestu a načasuješ úhyb.</p></div><div><strong>02</strong><h3>Vylepšení</h3><p>Posbírej zkušenosti a vyber jednu ze tří karet. Posílíš současnou výbavu, nebo zkusíš novou kombinaci?</p></div><div><strong>03</strong><h3>Návrat</h3><p>Splň úkol výsadku. Na Kerberu pak zavolej odvoz a vydrž do přistání. Na lodi utratíš získané kredity.</p></div></div>
+</section>
+<section id="vybava" class="band"><div class="wrap block"><div class="eyebrow"><i></i> Výbava</div><h2>Pilot nebo Titan<span>?</span></h2>
+<div class="loadout"><div><div id="tabs" class="tabs"></div><div id="kit" aria-live="polite"></div></div>
+<div class="screens"><img src="media/Kerberos.png" id="screen" alt="Příprava pilota v hangáru" loading="lazy"></div></div>
+</div></section>
+<section id="posadka" class="wrap block"><div class="eyebrow"><i></i> Posádka</div><h2>Kdo ti kryje záda<span>?</span></h2>
+<p class="lead">V sólové misi si vybereš jednoho parťáka. Každý pomůže v jiné situaci. V kooperaci hraješ s kamarádem.</p><div id="crew"></div>
+</section>
+<section id="zakladna" class="band"><div class="wrap block base"><div class="screens"><img src="media/Zakladna.png" loading="lazy" alt="Pohled do jednotlivých palub mateřské lodi"></div><div><div class="eyebrow"><i></i> Základna</div><h2>Mezi výsadky<span>.</span></h2><p class="lead">Na mateřské lodi Horizon Jožko rozhoduješ, do čeho investovat kredity. Talenty ti zůstanou i po návratu z mise.</p>
+<div id="decks"></div></div></div></section>
+<section id="rezimy" class="wrap block"><div class="eyebrow"><i></i> Válečný stůl</div><h2>Šest dalších režimů<span>.</span></h2><div id="modes"></div>
+<p class="note">Ukázky pocházejí z vývojové verze hry. Online kooperace v této verzi vyžaduje připojení k hernímu serveru.</p></section>
+
+<section id="proc" class="band"><div class="wrap block">
+<div class="eyebrow"><i></i> Proč Dropfall</div><h2>Proč je to dobrá hra<span>.</span></h2>
+<div class="why">
+<article><strong>01</strong><div><h3>Celá mise za pár minut</h3><p>Výsadek, hnízdo, boss a evakuace za 2–3 minuty. Pilot střílí sám, hráč řídí pohyb a úhyby jedním palcem. Funguje na telefonu i v prohlížeči.</p></div></article>
+<article><strong>02</strong><div><h3>Rozhodnutí místo mačkání</h3><p>Kdy přivolat Titana, kam hodit orbitální úder, kterou ze tří karet vzít. Každý výsadek má jiný průběh podle toho, co si hráč vybere.</p></div></article>
+<article><strong>03</strong><div><h3>Titan jako vrchol mise</h3><p>Obří mech dopadne z oběžné dráhy mezi pilota a roj. Hráč přechází z pěšáka do stroje, a to je okamžik, který si zapamatuje.</p></div></article>
+<article><strong>04</strong><div><h3>Obsah na dlouho</h3><p>Tři planety s vlastními cíli, šest dalších režimů, čtyři parťáci, kooperace a základna s talenty, které se přenášejí mezi misemi.</p></div></article>
+</div>
+<div class="eyebrow" style="margin-top:56px"><i></i> Proč rok 2027</div>
+<div class="y27">
+<div><small>Akvizice</small><h3>Nízké CPI</h3><p>Reklama stojí na jedné čitelné scéně ze hry: Titan dopadne mezi roj a pilota. Pitch trailer ukazuje, jak z toho udělat vtipné kreativy.</p></div>
+<div><small>Portfolio</small><h3>Navazuje na strategii</h3><p>Mezi misemi rozhoduješ, do čeho investovat a kdy nasadit omezené posily. Hra staví na zkušenostech ze strategické větve.</p></div>
+<div><small>Technologie</small><h3>Nové v NoxEngine</h3><p>Oproti ukázce Tank Survivor přidává přechod z pilota do mecha, měnící se cíle mise a evakuaci pod tlakem.</p></div>
+</div>
+</div></section>
+<section id="hlasuj" class="wrap block" style="text-align:center">
+<img src="emblem.webp" alt="" style="width:140px;margin:0 auto 18px">
+<div class="eyebrow" style="justify-content:center"><i></i> Federace potřebuje tebe</div>
+<h2>Kdo nebude hlasovat pro Dropfall<span>,</span><br>poletí na výsadek jako první<span>.</span></h2>
+<div class="actions" style="justify-content:center"><a class="btn" href="play/">Hrát v prohlížeči <svg><use href="#arrow"/></svg></a><a class="btn ghost" href="#trailer"><svg><use href="#play"/></svg>Pustit trailer znovu</a></div>
+<p class="note" style="max-width:62ch;margin-inline:auto">Úmrtí při výsadku není pojistná událost. Žádná ryba nepřišla při natáčení k úhoně. Ve Federaci vládne čistá demokracie. Mech je vodotěsný, pravděpodobně. Pláště nechrání.</p>
+</section>
+</main>
+<footer><div class="wrap"><a class="brand" href="#start"><img class="emb" src="emblem.webp" alt="">DROP<span>FALL</span></a><span>GameJam NOXGAMES 2026 · Vytvořeno v NoxEngine</span><a href="#start">Zpět nahoru ↑</a></div></footer>
+<dialog id="player"><div class="playerTop"><h3 id="filmTitle"></h3><button aria-label="Zavřít" id="close">×</button></div><video controls playsinline loop></video><p id="brief"></p><div id="chapters" class="tabs"></div></dialog>
+</div>
+<script src="app.js"></script>
+
+</body>
+</html>
