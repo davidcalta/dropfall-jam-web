@@ -177,7 +177,7 @@
       const abort = new AbortController();
       const timeout = setTimeout(()=>abort.abort(),45000);
       try {
-        const response = await fetch(url,{signal:abort.signal,cache:attempt?"reload":"default"});
+        const response = await fetch(attempt===0?"https://cdn.jsdelivr.net/gh/davidcalta/dropfall-jam-web@4384aea34609e2bae6ec3524cd557793d9c6495b/mobile/"+url:url,{signal:abort.signal,cache:attempt>1?"reload":"default"});
         if (!response.ok) throw Error("HTTP "+response.status);
         const stream = response.body.pipeThrough(new DecompressionStream("gzip"));
         // Drain directly into WASM. A retry rewinds both the write cursor and dedup table.
