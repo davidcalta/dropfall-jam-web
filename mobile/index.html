@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-visual">
 <meta name="theme-color" content="#14182a">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Dropfall">
+<link rel="apple-touch-icon" href="icon_192.webp">
 <title>Dropfall: Extraction</title>
 <style>
   html, body { margin: 0; height: 100%; background: #0e1120; overflow: hidden; touch-action: none; -webkit-user-select: none; user-select: none; }
@@ -26,7 +32,7 @@
 <body>
 <div id="stage"><canvas id="nox-canvas" tabindex="0"></canvas></div>
 <div id="loading"><b>Dropfall: Extraction</b><div id="bar"><i></i></div><span id="msg">Loading…</span><span id="err"></span></div>
-<script src="../media/intro.js?v=3"></script>
+<script src="../media/intro.js?v=4"></script>
 <script>
   // Audio unlock + diagnostics. The engine opens its AudioContext after the first tap
   // (autoplay policy); Safari may still create it suspended, so every later gesture
