@@ -8,7 +8,7 @@ const ds=[...document.querySelectorAll('#decks details')];
 const DECKS=[ // [deck key, x, z, accordion index, label]
  ['hq',0,14.5,0,'Reaktor'],['pad',0,27,0,'Hangár'],['armory',-16.5,-8,1,'Zbrojnice'],['uplink',0,-18,1,'Můstek'],
  ['med',-16.5,6.5,2,'Ošetřovna'],['barracks',16.5,6.5,2,'Ubikace'],['depot',16.5,-8,3,'Nákladový prostor']];
-const PARTS=[...(/nowar/.test(location.search)?[]:['warship']),'hull','floor','walk','station','well','holo','canopy_ribs','globe',...DECKS.map(d=>d[0])];
+const PARTS=[...(/nowar/.test(location.search)?[]:['warship']),'hull','floor','walk','holo','canopy_ribs','globe',...DECKS.map(d=>d[0])];
 const box=document.createElement('div');box.className='base3d';box.innerHTML='<div class="b3-load">Načítám 3D model lodi…</div><button class="b3-touch" type="button">Prozkoumat ve 3D</button><button class="b3-out" type="button">Celá loď</button><div class="b3-hint">Táhni: otáčení · kolečko: přiblížení · klikni na palubu</div>';
 const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();start()}},{rootMargin:'300px'});io.observe(shot);
 function start(){
@@ -26,7 +26,7 @@ function start(){
  let left=PARTS.length+2,globe=null;
  const done=()=>{if(--left===0){box.classList.add('ready');if(!/nofly/.test(location.search))fly={t0:performance.now()+900,dur:3200,a:O.target.clone(),b:new THREE.Vector3(0,0,4),pa:C.position.clone(),pb:new THREE.Vector3(34,58,66)}}};
  const fix=m=>m.traverse(o=>{if(o.isMesh)[].concat(o.material).forEach(mt=>{mt.side=THREE.FrontSide})});
- PARTS.forEach(p=>L.load('media/base3d/base_'+p+'.glb',g=>{const m=g.scene;if(p==='globe'){m.position.set(0,5,-3.5);m.scale.setScalar(3.28);globe=m}fix(m);S.add(m);done()},undefined,done));
+ PARTS.forEach(p=>L.load('media/base3d/base_'+p+'.glb',g=>{const m=g.scene;if(p==='globe'){m.position.set(0,5,-3.5);m.scale.setScalar(3.28);globe=m}if(p==='holo'){m.position.set(0,5,-3.5);m.rotation.set(8*Math.PI/180,0,-18*Math.PI/180);m.scale.setScalar(2.62)}if(p==='walk')m.position.set(0,.02,4);fix(m);S.add(m);done()},undefined,done));
  [[-15.5,26.5,0],[15.5,26.5,Math.PI]].forEach(([x,z,r])=>L.load('media/base3d/dropship.glb',g=>{const m=g.scene;m.position.set(x,.2,z);m.rotation.y=Math.PI+r;m.scale.setScalar(.85);fix(m);S.add(m);done()},undefined,done));
  const pins=DECKS.map(([k,x,z,i,lab])=>{const b=document.createElement('button');b.type='button';b.className='b3-pin';b.innerHTML='<i></i><span>'+lab+'</span>';b.onclick=()=>pick(i,[x,z]);box.append(b);return {b,v:new THREE.Vector3(x,4,z),i}});
  let fly=null;
