@@ -1,8 +1,4 @@
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
-if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
-    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) {
-  all('a[href="play/"]').forEach(link => { link.href = 'mobile/' })
-}
 const worlds=[
  ['Kerberos IV','Red Dust','mission','kerberos','Probij se kaňonem, polož bombu u hnízda a doběhni k evakuační lodi.','Na začátku jsi pěšák. Titana můžeš povolat z oběžné dráhy. Rozmysli si, jestli ho potřebuješ u hnízda, nebo až při obraně přistávací zóny.'],
  ['Boreas','Titan Blitz','blitz','boreas','Přežij sněhovou bouři, proraz ledovou stěnu a vyčisti podzemní úl.','Prvních 90 sekund drž pozici na povrchu. Po průlomu do jeskyně se už čas neodpočítává. Sleduj pulzy v ledu, které tě dovedou k hnízdu.'],
@@ -109,11 +105,12 @@ function heroMotion(){
 heroMotion()
 
 const calls=[
- ['Titan Drop','titan.png','↑ → ↓ ←','titan_drop','Na Kerberu si přivolej Titana. Po dopadu převezmeš řízení a můžeš se pustit přímo do roje.'],
- ['Orbitální úder','st_orb.webp','→ → ↓','orbital','Označ místo, kde se nepřátelé shlukují. Než dopadne první salva, dostaň se z červeného kruhu.'],
- ['Napalm','st_nap.webp','← ↓ →','napalm','Nasměruj nálet podél cesty, po které se valí roj. Oheň zasáhne i brouky za první řadou.'],
- ['500kg bomba','bomb.webp','↑ ↓','bomb500','Hoď maják doprostřed hejna a uhni z dosahu výbuchu.'],
- ['Zásoby','st_sup.webp','↓ ↓ ↑','supply','Dochází munice? Přivolej zásobovací modul na místo, kam se dostaneš i uprostřed boje.']
+ ['Titan Drop','titan.png','titan_drop','Na Kerberu si přivolej Titana. Po dopadu převezmeš řízení a můžeš se pustit přímo do roje.'],
+ ['Orbitální úder','st_orb.webp','orbital','Označ místo, kde se nepřátelé shlukují. Než dopadne první salva, dostaň se z červeného kruhu.'],
+ ['Strafing Run','jet.webp','strafing','Zamiř podél řady nepřátel. Stíhačky shodí bomby v rychlém sledu a prorazí ti cestu rojem.'],
+ ['Napalm','st_nap.webp','napalm','Nasměruj nálet podél cesty, po které se valí roj. Oheň zasáhne i brouky za první řadou.'],
+ ['500kg bomba','bomb.webp','bomb500','Hoď maják doprostřed hejna a uhni z dosahu výbuchu.'],
+ ['Zásoby','st_sup.webp','supply','Dochází munice? Přivolej zásobovací modul na místo, kam se dostaneš i uprostřed boje.']
 ]
 const feed=$('#call-video'),still=matchMedia('(prefers-reduced-motion: reduce)')
 let visibleFeed=false, manualPause=false, chosen=-1
@@ -123,21 +120,21 @@ function playFeed(){
  }else if(!visibleFeed || document.hidden || still.matches) feed.pause()
 }
 function chooseCall(i){
- const [title,,code,file,text]=calls[i]
+ const [title,,file,text]=calls[i]
  if(chosen===i){feed.currentTime=0;feed.play().catch(()=>{});return}
  chosen=i
  all('#calls button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i))
  $('#call-title').textContent=title
  $('#call-text').textContent=text
  feed.setAttribute('aria-label','Ukázka ze hry – '+title)
- feed.src='media/call_'+file+'.mp4'
+ feed.src='media/call_'+file+'.mp4?v=game1'
  manualPause=false
  playFeed()
 }
-calls.forEach(([title,icon,code],i)=>{
+calls.forEach(([title,icon],i)=>{
  const b=document.createElement('button')
  b.setAttribute('aria-controls','call-video')
- b.innerHTML=`<img src="media/${icon}" alt="" loading="lazy"><span>${title}</span><small aria-label="Kód pro Veteran ${code}">${code}</small>`
+ b.innerHTML=`<img src="media/${icon}" alt="" loading="lazy"><span>${title}</span>`
  b.onclick=()=>chooseCall(i)
  $('#calls').append(b)
 })
